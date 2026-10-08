@@ -41,7 +41,7 @@ python -m sfrd.release_gate --current examples/release_gate/synthetic/current.tr
 ```
 `candidate_regressed` blocks (exit 1); `candidate_rescaled` passes (exit 0).
 
-**FiQA** (regenerated locally; FiQA ids and labels are not redistributed):
+**FiQA** (regenerated locally; the example runs and canary relevance labels are not distributed, though the repository tracks FiQA query ids and derived metrics, see the main README):
 ```bash
 HF_HOME=.hf_cache HF_HUB_OFFLINE=1 python scripts/make_release_gate_examples.py
 ```

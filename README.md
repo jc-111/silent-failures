@@ -230,11 +230,28 @@ reports/                   Phase 1 technical report and figures
 
 **What is and is not distributed**
 
-* Not included: the raw SciFact and FiQA corpora, queries and relevance judgments, all embeddings and all model weights
-* Included: dataset-derived files needed to reproduce the analyses. These are query ids, document ids and corpus row indices, partition and canary lists, per-query metric values, relevant-document counts and aggregate results
-* One SciFact audit file (`experiments/exp0_dataset_validation/label_overlap_audit.json`) quotes the text of four duplicate claims
-* SciFact: the SciFact repository lists claims as CC BY 4.0 and abstracts as ODC-By 1.0. The BEIR paper lists CC BY-NC 2.0
-* FiQA-2018: the BEIR distribution does not state a licence. Check the original FiQA terms before reusing the FiQA-derived ids
+* Not included: the SciFact and FiQA corpora and query sets, their full relevance judgments, all embeddings and all model weights
+* Included: dataset-derived research artifacts needed to reproduce the analyses. These are query ids, document ids and corpus row indices, partition and canary lists, per-query metric values, relevant-document counts and aggregate results
+* Also included: a small number of SciFact excerpts and labels, listed below
+* No code licence is included. The repository is shared for review; all rights are reserved unless stated otherwise
+
+**SciFact excerpts**
+
+SciFact claims and annotations are from Wadden et al. (2020), [allenai/scifact](https://github.com/allenai/scifact), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The abstracts (not included here) are ODC-By 1.0. The BEIR paper lists SciFact as CC BY-NC 2.0.
+
+* `experiments/exp0_dataset_validation/label_overlap_audit.json`: the text of 4 claims shared by 8 duplicate queries (ids 85, 86, 89, 90, 870, 871, 1291, 1292), unmodified. For the same 8 queries it lists the relevant and evidence document ids, 11 unique query-document pairs, including 2 test queries (870, 1292). Evidence rationales and labels are not included
+* `experiments/exp0_dataset_validation/design_review.md`: the text of 1 claim (queries 1291 and 1292), unmodified
+* `tests/test_pooling.py`: claims 0 and 52 unmodified, and claim 36 modified (final period removed and four words appended) for use as test input
+* All excerpts were checked against the BEIR copy of SciFact, not against the original SciFact release files
+
+**FiQA-derived files**
+
+* The FiQA-2018 challenge (Maia et al. 2018) states that its question-answering data is for non-commercial use only. It does not state terms for redistributing derived artifacts, and the BEIR distribution states no licence
+* Tracked FiQA-derived files contain ids and numbers, not FiQA text: `data/splits/fiqa_phase2_*.json`, `data/splits/regression_gate_*.json`, `experiments/exp7_label_only_harm/per_query_dev.csv` (per-query relevant-document counts and nDCG@10 changes) and `experiments/exp8_detection_pilot/c1_near_tie_audit.json`
+* They are shared as non-commercial research artifacts. Their redistribution status is not settled
+
+**Models**
+
 * TAS-B and the MiniLM cross-encoder were trained on MS MARCO, whose dataset terms are non-commercial research only
 
 **References**
