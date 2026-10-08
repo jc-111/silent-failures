@@ -86,6 +86,68 @@ def test_config_locks_frozen_rule(tmp_path):
     assert rg.load_config(cfg)["delta"] == 0.02
 
 
+@pytest.mark.parametrize("score", ["nan", "NaN", "inf", "-Infinity", "abc"])
+def test_rejects_non_finite_or_non_numeric_scores(tmp_path, score):
+    run = tmp_path / "r.trec"
+    run.write_text(f"1 Q0 a 1 5.0 t\n1 Q0 b 2 {score} t\n")
+    with pytest.raises(rg.GateInputError, match=r"r\.trec:2: score"):
+        rg.read_run(run)
+
+
+@pytest.mark.parametrize("row", ["1\ta", "1\ta\t1\textra", "\ta\t1", "1\t\t1", "1\ta\tx", "1 a 1"])
+def test_rejects_malformed_beir_rows(tmp_path, row):
+    q = tmp_path / "q.tsv"
+    q.write_text(f"query-id\tcorpus-id\tscore\n1\tb\t1\n{row}\n")
+    with pytest.raises(rg.GateInputError, match=r"q\.tsv:3:"):
+        rg.read_qrels(q)
+
+
+def test_rejects_non_integer_trec_relevance(tmp_path):
+    q = tmp_path / "q.txt"
+    q.write_text("1 0 a 1\n1 0 b yes\n")
+    with pytest.raises(rg.GateInputError, match=r"q\.txt:2: relevance"):
+        rg.read_qrels(q)
+
+
+@pytest.mark.parametrize("text", ["[1, 2]", "{bad json", '{"k": 10.0}', '{"k": true}', '{"delta": "0.02"}',
+                                  '{"interval_confidence": "0.9"}', '{"interval_confidence": 1}',
+                                  '{"interval_confidence": NaN}', '{"show_queries": "5"}', '{"show_queries": -1}',
+                                  '{"show_queries": true}', '{"threshold": 0.05}'])
+def test_rejects_invalid_config(tmp_path, text):
+    cfg = tmp_path / "c.json"
+    cfg.write_text(text)
+    with pytest.raises(rg.GateInputError):
+        rg.load_config(cfg)
+
+
+def test_valid_config_still_accepted(tmp_path):
+    cfg = tmp_path / "c.json"
+    cfg.write_text('{"delta": 0.02, "k": 10, "interval_confidence": 0.9, "show_queries": 0}')
+    assert rg.load_config(cfg) == {"delta": 0.02, "k": 10, "interval_confidence": 0.9, "show_queries": 0}
+
+
+def test_malformed_inputs_exit_2_not_block(tmp_path, capsys):
+    args = ["--current", str(SYN / "current.trec"), "--candidate", str(SYN / "candidate_rescaled.trec")]
+    qrels = tmp_path / "q.tsv"
+    qrels.write_text("query-id\tcorpus-id\tscore\nq1\td1\n")
+    assert rg.main(args + ["--qrels", str(qrels)]) == 2
+    cand = tmp_path / "inf.trec"
+    cand.write_text((SYN / "candidate_rescaled.trec").read_text().replace("0.90", "inf", 1))
+    assert rg.main(["--current", str(SYN / "current.trec"), "--candidate", str(cand),
+                    "--qrels", str(SYN / "qrels.txt")]) == 2
+    cfg = tmp_path / "c.json"
+    cfg.write_text("[1]")
+    assert rg.main(args + ["--qrels", str(SYN / "qrels.txt"), "--config", str(cfg)]) == 2
+    assert "release_gate: error:" in capsys.readouterr().err
+
+
+def test_json_write_failure_exits_2(tmp_path, capsys):
+    args = ["--current", str(SYN / "current.trec"), "--candidate", str(SYN / "candidate_regressed.trec"),
+            "--qrels", str(SYN / "qrels.txt"), "--json", str(tmp_path / "missing_dir" / "r.json")]
+    assert rg.main(args) == 2
+    assert "could not write JSON report" in capsys.readouterr().err
+
+
 @pytest.mark.skipif(not (FIQA / "expected.json").exists(), reason="FiQA examples not generated")
 def test_fiqa_examples_reproduce_saved_held_out_decisions():
     expected = json.loads((FIQA / "expected.json").read_text())

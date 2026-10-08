@@ -11,7 +11,9 @@ Usage:
     python -m sfrd.release_gate --current current.trec --candidate candidate.trec --qrels qrels.tsv \
         [--canaries canaries.txt] [--config gate.json] [--json report.json]
 
-Exit codes: 0 = PASS, 1 = BLOCK, 2 = input or configuration error.
+Exit codes: 0 = PASS, 1 = BLOCK, 2 = input or configuration error (including a JSON report that cannot be
+written). Malformed inputs are rejected rather than skipped: non-finite scores, malformed qrels rows, and config
+files with unknown keys or values of the wrong type or range.
 """
 
 import argparse
@@ -36,6 +38,28 @@ class GateInputError(ValueError):
     pass
 
 
+def _number(x):
+    """True for JSON numbers (int or float), excluding booleans."""
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _parse_score(path, n, score):
+    try:
+        value = float(score)
+    except ValueError:
+        raise GateInputError(f"{path}:{n}: score {score!r} is not a number") from None
+    if not math.isfinite(value):
+        raise GateInputError(f"{path}:{n}: score {score!r} is not finite")
+    return value
+
+
+def _parse_rel(path, n, rel):
+    try:
+        return int(rel)
+    except ValueError:
+        raise GateInputError(f"{path}:{n}: relevance {rel!r} is not an integer") from None
+
+
 def read_run(path):
     """TREC run file (qid Q0 docid rank score tag) -> {qid: {docid: score}}."""
     run = {}
@@ -48,26 +72,30 @@ def read_run(path):
         qid, _, doc, _, score, _ = parts
         if doc in run.setdefault(qid, {}):
             raise GateInputError(f"{path}:{n}: duplicate document {doc} for query {qid}")
-        run[qid][doc] = float(score)
+        run[qid][doc] = _parse_score(path, n, score)
     return run
 
 
 def read_qrels(path):
     """TREC qrels (qid 0 docid rel) or BEIR TSV with header (query-id corpus-id score) -> {qid: {docid: rel}}."""
     qrels = {}
-    lines = [l for l in Path(path).read_text().splitlines() if l.strip()]
-    if lines and lines[0].split("\t")[0] == "query-id":
-        rows = [l.split("\t") for l in lines[1:]]
-        rows = [(r[0], r[1], r[2]) for r in rows]
+    lines = [(n, l) for n, l in enumerate(Path(path).read_text().splitlines(), 1) if l.strip()]
+    if lines and lines[0][1].split("\t")[0] == "query-id":
+        rows = []
+        for n, l in lines[1:]:
+            p = l.split("\t")
+            if len(p) != 3 or not p[0] or not p[1]:
+                raise GateInputError(f"{path}:{n}: expected 3 tab-separated fields (query-id corpus-id score)")
+            rows.append((n, p[0], p[1], p[2]))
     else:
         rows = []
-        for n, l in enumerate(lines, 1):
+        for n, l in lines:
             p = l.split()
             if len(p) != 4:
                 raise GateInputError(f"{path}:{n}: expected TREC qrels (qid 0 docid rel) or a BEIR TSV header")
-            rows.append((p[0], p[2], p[3]))
-    for q, d, r in rows:
-        qrels.setdefault(q, {})[d] = int(r)
+            rows.append((n, p[0], p[2], p[3]))
+    for n, q, d, r in rows:
+        qrels.setdefault(q, {})[d] = _parse_rel(path, n, r)
     return qrels
 
 
@@ -81,12 +109,25 @@ def read_canaries(path):
 def load_config(path=None):
     cfg = dict(DEFAULTS)
     if path:
-        cfg.update(json.loads(Path(path).read_text()))
+        try:
+            user = json.loads(Path(path).read_text())
+        except json.JSONDecodeError as e:
+            raise GateInputError(f"{path}: invalid JSON ({e})") from None
+        if not isinstance(user, dict):
+            raise GateInputError(f"{path}: config must be a JSON object")
+        unknown = sorted(set(user) - set(DEFAULTS))
+        if unknown:
+            raise GateInputError(f"{path}: unsupported config keys {unknown}; supported: {sorted(DEFAULTS)}")
+        cfg.update(user)
     for key, value in FROZEN.items():
-        if cfg[key] != value:
-            raise GateInputError(f"config sets {key}={cfg[key]}; the prototype only applies the evaluated rule ({key}={value})")
-    if not 0 < cfg["interval_confidence"] < 1:
-        raise GateInputError("interval_confidence must be in (0, 1)")
+        if not _number(cfg[key]) or cfg[key] != value or (key == "k" and not isinstance(cfg[key], int)):
+            raise GateInputError(f"config sets {key}={cfg[key]!r}; the prototype only applies the evaluated rule ({key}={value})")
+    ic = cfg["interval_confidence"]
+    if not _number(ic) or not 0 < ic < 1:
+        raise GateInputError(f"interval_confidence must be a number in (0, 1), got {ic!r}")
+    sq = cfg["show_queries"]
+    if not isinstance(sq, int) or isinstance(sq, bool) or sq < 0:
+        raise GateInputError(f"show_queries must be a non-negative integer, got {sq!r}")
     return cfg
 
 
@@ -186,7 +227,11 @@ def main(argv=None):
                                 "note": "gate overhead only; retrieval to produce the runs is not included"}
     print(format_report(report))
     if args.json:
-        Path(args.json).write_text(json.dumps(report, indent=1) + "\n")
+        try:
+            Path(args.json).write_text(json.dumps(report, indent=1) + "\n")
+        except OSError as e:
+            print(f"release_gate: error: could not write JSON report: {e}", file=sys.stderr)
+            return 2
     return 1 if report["decision"] == "BLOCK" else 0
 
 

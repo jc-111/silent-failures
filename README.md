@@ -38,6 +38,10 @@ The held-out evaluation used 648 FiQA test queries that the gate never saw and 1
 * It was the only harmful update in the re-index family, so the gate's reliability for that family is not established
 * **Post-hoc analysis (exploratory):** the selected canary set was unusually optimistic. Eight of the ten alternative 160-query sets defined before the run would have blocked this update. In the selected set, gains on queries with zero baseline nDCG@10 offset losses elsewhere. This does not change the INCONCLUSIVE verdict. See [`experiments/r128_posthoc_analysis/R128_FAILURE_ANALYSIS.md`](experiments/r128_posthoc_analysis/R128_FAILURE_ANALYSIS.md)
 
+![R128 canary estimate across the 160-query canary sets](experiments/r128_posthoc_analysis/fig_r128_canary_sensitivity.svg)
+
+*Saved canary estimates for the full re-index on the primary set and the 10 robustness sets, against the −0.02 threshold and the held-out test mean. The sets overlap, so this is an exploratory view, not independent confirmation. Full analysis: [R128_FAILURE_ANALYSIS.md](experiments/r128_posthoc_analysis/R128_FAILURE_ANALYSIS.md).*
+
 Full held-out report: [`experiments/final_gate_evaluation/FINAL_RESULTS.md`](experiments/final_gate_evaluation/FINAL_RESULTS.md)
 
 ## Quick Start
