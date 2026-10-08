@@ -1,0 +1,92 @@
+{
+  "experiment": "exp7_label_only_harm",
+  "status": "pre-registered before any FiQA retrieval or damage was computed",
+  "inputs": {
+    "data_dir": "data/fiqa",
+    "partition_manifest": "data/splits/fiqa_phase2_partitions_seed20261008.json",
+    "partition_manifest_sha256": "87bf51a250ba9226f260c36ef5d4732fbc2b32b65958794a2c56e476fa597920",
+    "evaluated_partition": "development",
+    "retrieval_config": "configs/exp1_baseline.json",
+    "doc_order": "corpus doc ids sorted numerically (row order of every index state)",
+    "doc_representation": "sfrd.data.doc_text (title + ' ' + text; FiQA titles are all empty)",
+    "relevance": "standard BEIR qrels (train file), binary; empty-text relevant docs kept"
+  },
+  "retrieval": {
+    "model": "TAS-B pinned revision from retrieval_config, CLS pooling, fp32 CPU, batch 32",
+    "max_seq_length_healthy": 512,
+    "search": "sfrd.retrieval.exact_search, top_k 100, dot product, trec_eval tie-break",
+    "stored_outputs": "top-100 doc indices only; retrieval scores are not stored or used in this stage"
+  },
+  "conditions": {
+    "H": "healthy: dev queries (CLS, 512) on the healthy 512-token corpus index",
+    "C0": "healthy re-encode of dev queries; must be bitwise identical to H",
+    "M1": {
+      "mechanism": "query-side pooling mismatch: dev queries encoded with attention-masked mean pooling (sfrd.encoding.load_tasb(..., 'mean'))",
+      "severity": "prevalence p",
+      "grid": [0.05, 0.10, 0.25, 0.50, 1.0],
+      "window_rule": "exposed = first round(p*w) positions of each window; window damage = sum of exposed per-query delta / w"
+    },
+    "C1": {
+      "mechanism": "benign: L2-normalised healthy query embeddings",
+      "grid": [0.05, 0.10, 0.25, 0.50, 1.0],
+      "window_rule": "same as M1",
+      "check": "top-10 identical to H for every query (top-100 reported)"
+    },
+    "R128": {
+      "mechanism": "index-side partial re-index with max_seq_length 128: subset rows replaced by their 128-token embeddings",
+      "severity": "doc fraction f",
+      "grid": [0.10, 0.25, 0.50],
+      "full": 1.0,
+      "realisations": "seeds 0-9; subset(f, s) = first round(f*N) rows of default_rng(1000 + s).permutation(N); nested in f within a seed; f = 1.0 has one realisation",
+      "window_rule": "all window queries exposed; window damage = mean per-query delta"
+    },
+    "IDM": {
+      "mechanism": "index-side embedding-ID misalignment (off-by-one upsert bug): selected rows receive the healthy embedding of the next selected row, cyclically, in permutation order",
+      "severity": "doc fraction f",
+      "grid": [0.02, 0.05, 0.10, 0.25],
+      "realisations": "seeds 0-9; subset(f, s) = first round(f*N) rows of default_rng(2000 + s).permutation(N); row perm[i] gets embedding of perm[(i+1) mod round(f*N)]",
+      "grid_rationale": "fixed before measurement: every affected relevant doc loses its own vector, so damage per affected doc is expected to exceed R128's; the grid therefore starts lower",
+      "window_rule": "all window queries exposed; window damage = mean per-query delta"
+    },
+    "ANN": {
+      "mechanism": "benign: high-recall IVF approximate search over the healthy index",
+      "construction": "sklearn KMeans(n_clusters=256, random_state=0, n_init=1, max_iter=25) on healthy doc embeddings; docs assigned to nearest centroid (L2); a query probes its nprobe centroids with the highest dot product; exact dot product with the same tie-break inside probed lists",
+      "nprobe_rule": "smallest nprobe in [4, 8, 16, 32, 64] whose mean top-10 overlap with exact search is >= 0.95 on the calibration window-pool queries (label-free; no qrels read)",
+      "window_rule": "all window queries exposed"
+    },
+    "QMIX": "benign query-mix shift: no system change, so paired damage is 0 by construction; not evaluated in this stage"
+  },
+  "windows": {
+    "w": 40,
+    "overlapping": "sfrd.monitoring.sample_windows(1250, 40, 1000, default_rng(70001))",
+    "disjoint": "default_rng(70002).permutation(1250)[:1240] reshaped to 31 x 40 (column order = exposure order)",
+    "role": "disjoint windows give the counted units; overlapping windows are descriptive only"
+  },
+  "harm": {
+    "delta_provisional": 0.02,
+    "label": "harmful iff window delta nDCG@10 <= -0.02 (paired: same queries, condition minus H)",
+    "near_threshold_band": "|window delta + 0.02| <= 0.005",
+    "secondary": "continuous window delta nDCG@10 and delta Recall@10"
+  },
+  "adequacy_provisional": {
+    "status": "feasibility checks, not proof of statistical power",
+    "per_condition": [
+      ">= 10 disjoint windows in each class (index-side: median over realisations)",
+      ">= 30 distinct damaged queries (per-query delta nDCG@10 < 0) among exposed queries of the disjoint windows (index-side: median over realisations)",
+      "index-side: harmful disjoint windows in >= 6 of 10 realisations (approved >= 3 of 5, scaled)"
+    ],
+    "global": "both classes present, at the same severity, in >= 2 fault families",
+    "flag_rule": "conditions failing a check are flagged and kept; delta and severities are not changed"
+  },
+  "uncertainty": {
+    "units": "queries are independent units (FiQA has no shared relevant docs); realisations are a separate unit",
+    "condition_mean_ci": "query bootstrap, B = 2000, seed 71",
+    "across_realisations": "mean, SD and range of per-realisation means; repeated queries across realisations are not treated as independent"
+  },
+  "canary_sets": {
+    "primary": "partition manifest calibration_canaries (unchanged)",
+    "sensitivity": "29 disjoint sets of 40 from calibration_window_pool via default_rng(70003).permutation; canary-selection sensitivity only, not independent failures or monitoring checks",
+    "output": "data/splits/fiqa_phase2_canary_sets_seed70003.json"
+  },
+  "excluded_from_this_stage": "detector features or outputs, model training, thresholds, calibration/healthy-validation/lr_train damage, official test"
+}

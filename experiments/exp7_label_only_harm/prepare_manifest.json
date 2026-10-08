@@ -1,0 +1,23 @@
+{
+  "prereg_sha256": "85da352c263dae38f29bcf85a1caa277a6ec6b1296af28a731d89de35cfb7eb4",
+  "canary_sets_sha256": "cd086bc3d5f7864bbb3823e4e80443e56e651c9947a7858433b91bbec2cae8a2",
+  "n_docs": 57638,
+  "n_dev": 1250,
+  "n_calpool": 1210,
+  "timing_s": {
+    "dev_cls": 2.9,
+    "dev_cls_repeat": 2.7,
+    "calpool_cls": 2.7,
+    "corpus_512": 1176.8,
+    "corpus_128": 519.8,
+    "dev_mean": 3.3
+  },
+  "sha256": {
+    "dev_cls": "3198b789c631f0dc4d7655e034558be9e529252b79e0915d759498f70d8f22a0",
+    "dev_cls_repeat": "3198b789c631f0dc4d7655e034558be9e529252b79e0915d759498f70d8f22a0",
+    "calpool_cls": "7010b5f72ddc109c77a57c0b8385887650c77e6c15ada4c5573ea3886839bf55",
+    "corpus_512": "b9f8ba07a647c2c837b825f624d82c8c8eebb797f6f130121c2d81aa5db4fda1",
+    "corpus_128": "65c2d5b353cf0de46e07845c6cfb13b324f6157cba430ac1c635972278579ddb",
+    "dev_mean": "69d84eec331716e0098e617268041d16152324b29c19e4835c11f9f397c9ba03"
+  }
+}

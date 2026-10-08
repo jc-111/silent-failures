@@ -1,0 +1,21 @@
+# Raw datasets (download instructions + checksums in experiments/exp0_dataset_validation/README.md)
+data/scifact/
+data/fiqa/
+examples/release_gate/fiqa/
+
+# Environments and model caches
+.venv/
+.hf_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large generated artifacts (embeddings, full run files); manifests/metrics stay tracked
+experiments/**/embeddings/
+experiments/**/*.npy
+experiments/**/*.npz
+experiments/**/runs/
+experiments/**/reruns/
+
+# OS
+.DS_Store

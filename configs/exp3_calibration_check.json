@@ -1,0 +1,23 @@
+{
+  "experiment": "exp3_healthy_calibration_feasibility",
+  "frozen_alarm_rule": {
+    "statistic": "z_adj = (window_mean - mu_ref) / (sd_ref * sqrt(1/w + 1/n_ref))",
+    "alarm": "|z_adj| > 1.959964",
+    "implementation": "sfrd.monitoring.window_z_adjusted",
+    "detectors": {"S1": "mean top-1 score", "S2": "mean (s1 - s10) / s1"},
+    "known_limitation": "iid reference assumption violated by sibling clustering (dev design effect 1.5-1.7); expected anti-conservative"
+  },
+  "baseline_config": "configs/exp1_baseline.json",
+  "frozen_corpus_dir": "experiments/exp1_healthy_baseline/run1",
+  "condition": "healthy only (approved TAS-B, CLS pooling)",
+  "quality_metrics_computed": false,
+  "window_sizes": [40, 20],
+  "halves": {"unit": "sibling group", "seed": 0, "method": "split_folds (seeded greedy, balanced query count)"},
+  "directions": "reference=half A / threshold=half B, then swapped",
+  "overlapping_windows": 1000,
+  "window_seed_rule": "1000 * w + direction_index",
+  "disjoint_window_seed_rule": "500 + 10 * w + direction_index",
+  "random_split_repeats": {"n": 200, "windows_per_split": 500, "seed": 13},
+  "group_bootstrap_for_empirical_quantile": {"replicates": 300, "seed": 7},
+  "reported_not_adopted": ["empirical 95th percentile of |z_adj| on the threshold half"]
+}

@@ -1,0 +1,52 @@
+{
+  "experiment": "exp4_partial_reindex_128_pilot",
+  "split": "dev only",
+  "baseline_config": "configs/exp1_baseline.json",
+  "frozen_corpus": "experiments/exp1_healthy_baseline/run1/embeddings/corpus.npy",
+  "frozen_dev_queries": "experiments/exp1_healthy_baseline/run1/embeddings/dev_queries.npy",
+  "short_corpus": "experiments/exp4_second_scenario/frozen/embeddings/corpus_maxlen128.npy",
+  "short_corpus_sha256": "d939b9e0b94eb7e225e38a1879e77fa9f50d4b0400f0d05d818777991c6bf0f8",
+  "control_corpus": "experiments/exp4_second_scenario/frozen/embeddings/control_unchanged_seed0_f0.5.npy",
+  "control_corpus_sha256": "e5b77bcad34c286a9bd2ba3a3828ac34ded8ce9a38dbaf64ebb2750d3e7898c8",
+  "doc_subsets": "experiments/exp4_second_scenario/frozen/doc_subsets.json",
+  "doc_subsets_sha256": "9bb25aee4fa16940015d5f72e00b5dab203306b23b2dbf1e604dc1362017f0ee",
+  "severity": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "index_state_construction": "rows of selected docs replaced by their 128-token embeddings (bitwise equal to subset-alone re-encoding, verified)",
+  "detectors_frozen": {
+    "rule_config": "configs/exp3_calibration_check.json",
+    "rule_config_sha256": "7eba8520203138896e2a6099337f9b21c8ee7c0a7b2e7a3e13f36367f8d513fa",
+    "monitoring_py_sha256": "4031ae6558d9dbddd44601aaced0dda7094a5833a9f524e2f6455a6b6a939fd5"
+  },
+  "window_sizes": [
+    40,
+    20
+  ],
+  "windows_point_estimate": 1000,
+  "window_seed_rule": "1000 * w + direction_index (identical windows to Exp 3 pilot)",
+  "folds": {
+    "seed": 0,
+    "unit": "sibling group"
+  },
+  "bootstrap": {
+    "replicates": 300,
+    "windows_per_state": 300,
+    "seed": 21,
+    "levels": [
+      "sibling groups (both folds)",
+      "doc-subset seeds (5, with replacement)"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "tag": "run2",
+  "utc": "2026-10-08T01:37:46+00:00",
+  "config": {
+    "experiment": "exp1_healthy_baseline",
+    "data": {
+      "data_dir": "data/scifact",
+      "excluded_train_queries": [
+        "871",
+        "1291"
+      ],
+      "split_file": "data/splits/scifact_optA_dev40_seed0.json",
+      "split_sha256": "86c69236df339603c347168f8b5766fa79c01b8bdd0df22d78b87cada6b5d106",
+      "evaluate_split": "dev"
+    },
+    "model": {
+      "name": "sentence-transformers/msmarco-distilbert-base-tas-b",
+      "revision": "b12d9352e776979147078a8975a4885042984fd1",
+      "sha256": {
+        "model.safetensors": "2c01ce345cedea6d10c7fb148658a2bf51aa580b79655106fbc377417b421efa",
+        "tokenizer.json": "5fd1c882abbd30517dced455a2c9768945ec726b96727927e4959348d9de550b",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "config.json": "d410f2b99ddbbaf510b794df3720ce1bfd39f2a8fd0253870b4d14b2e7085924"
+      },
+      "pooling": "cls",
+      "max_seq_length": 512,
+      "normalize_embeddings": false,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    "documents": {
+      "representation": "title + ' ' + text"
+    },
+    "queries": {
+      "representation": "text (metadata dropped)"
+    },
+    "retrieval": {
+      "similarity": "dot",
+      "search": "exact",
+      "top_k": 100,
+      "tie_break": "score descending, then doc id descending (trec_eval convention)"
+    },
+    "metrics": {
+      "primary": "nDCG@10",
+      "supporting": "Recall@10",
+      "relevance": "BEIR qrels, binary"
+    },
+    "encoding": {
+      "batch_size": 32,
+      "torch_threads": null
+    },
+    "evaluation": {
+      "k": 10,
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 0
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "processor": "arm",
+    "torch": "2.14.1",
+    "torch_threads": 8,
+    "sentence_transformers": "6.1.0",
+    "transformers": "5.19.0",
+    "numpy": "2.5.3"
+  },
+  "inputs_sha256": {
+    "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+    "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+    "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+    "split": "86c69236df339603c347168f8b5766fa79c01b8bdd0df22d78b87cada6b5d106"
+  },
+  "outputs_sha256": {
+    "corpus_embeddings": "6985c8c0ab2909fef288fd426e194c20a034fba1f9e6b885f10628723d4614f0",
+    "dev_query_embeddings": "2dc240e4937316ac86242372c2d48d6084c1ad6f77bad8bae8d46f9ff51411c5",
+    "run_file": "33e1ac8cfd271829a8fadbd732af399e714721874da4efe29c52e243429cb9ef",
+    "top100_indices": "a0908d4ec17b7e57701d2f111020cdf9ca55b22f96696ba1b5b2454611303219"
+  },
+  "shapes": {
+    "corpus": [
+      5183,
+      768
+    ],
+    "dev_queries": [
+      323,
+      768
+    ]
+  },
+  "timings": {
+    "model_load_s": 0.119,
+    "corpus_encode_s": 178.069,
+    "corpus_encode_cpu_s": 617.291,
+    "dev_query_encode_batch_s": 1.013,
+    "exact_search_all_dev_s": 0.109,
+    "query_encode_latency_ms": {
+      "median": 31.33,
+      "p95": 34.45
+    },
+    "search_latency_ms": {
+      "median": 1.865,
+      "p95": 2.031
+    }
+  },
+  "peak_rss_mb": 2374.1,
+  "storage_mb": {
+    "corpus_embeddings": 15.18,
+    "dev_query_embeddings": 0.95,
+    "run_file": 1.41
+  }
+}

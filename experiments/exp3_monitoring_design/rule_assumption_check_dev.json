@@ -1,0 +1,97 @@
+{
+  "n_splits": 500,
+  "windows_per_split": 500,
+  "seed": 11,
+  "w40": {
+    "S1": {
+      "original": {
+        "mean_fpr": 0.114,
+        "p10_p90_fpr": [
+          0.016,
+          0.282
+        ],
+        "share_splits_fpr_gt_0.10": 0.374
+      },
+      "adjusted": {
+        "mean_fpr": 0.0785,
+        "p10_p90_fpr": [
+          0.006,
+          0.2004
+        ],
+        "share_splits_fpr_gt_0.10": 0.226
+      },
+      "design_effect_ref_minus_eval_mean": 1.503,
+      "window_mean_skew": 0.118,
+      "window_mean_excess_kurtosis": -0.007,
+      "per_query_skew": 0.684
+    },
+    "S2": {
+      "original": {
+        "mean_fpr": 0.1211,
+        "p10_p90_fpr": [
+          0.02,
+          0.3062
+        ],
+        "share_splits_fpr_gt_0.10": 0.362
+      },
+      "adjusted": {
+        "mean_fpr": 0.0837,
+        "p10_p90_fpr": [
+          0.008,
+          0.2184
+        ],
+        "share_splits_fpr_gt_0.10": 0.238
+      },
+      "design_effect_ref_minus_eval_mean": 1.686,
+      "window_mean_skew": 0.059,
+      "window_mean_excess_kurtosis": -0.037,
+      "per_query_skew": 0.589
+    }
+  },
+  "w20": {
+    "S1": {
+      "original": {
+        "mean_fpr": 0.0834,
+        "p10_p90_fpr": [
+          0.0238,
+          0.172
+        ],
+        "share_splits_fpr_gt_0.10": 0.262
+      },
+      "adjusted": {
+        "mean_fpr": 0.0671,
+        "p10_p90_fpr": [
+          0.016,
+          0.14
+        ],
+        "share_splits_fpr_gt_0.10": 0.182
+      },
+      "design_effect_ref_minus_eval_mean": 1.503,
+      "window_mean_skew": 0.161,
+      "window_mean_excess_kurtosis": -0.104,
+      "per_query_skew": 0.684
+    },
+    "S2": {
+      "original": {
+        "mean_fpr": 0.0846,
+        "p10_p90_fpr": [
+          0.024,
+          0.1786
+        ],
+        "share_splits_fpr_gt_0.10": 0.252
+      },
+      "adjusted": {
+        "mean_fpr": 0.0677,
+        "p10_p90_fpr": [
+          0.016,
+          0.1442
+        ],
+        "share_splits_fpr_gt_0.10": 0.186
+      },
+      "design_effect_ref_minus_eval_mean": 1.686,
+      "window_mean_skew": 0.136,
+      "window_mean_excess_kurtosis": 0.049,
+      "per_query_skew": 0.589
+    }
+  }
+}

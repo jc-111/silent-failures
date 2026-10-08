@@ -1,0 +1,29 @@
+{
+  "experiment": "final_gate_evaluation",
+  "protocol": "experiments/final_gate_evaluation/PROTOCOL_FROZEN.md",
+  "delta": 0.02,
+  "delta_sensitivity": [0.01, 0.04],
+  "primary_canaries": "data/splits/regression_gate_primary_canaries_160.json",
+  "robustness_canaries": "data/splits/regression_gate_canary_samples.json",
+  "partition_manifest_sha256": "87bf51a250ba9226f260c36ef5d4732fbc2b32b65958794a2c56e476fa597920",
+  "states": {
+    "controls": ["NOOP", "C1", "ANN"],
+    "M1": {"grid": [0.05, 0.10, 0.25, 0.50, 1.0], "routing_seed": 90002},
+    "R128": {"grid": [0.10, 0.25, 0.50], "seed_base": 3000, "seeds": 10, "full": true},
+    "IDM": {"grid": [0.02, 0.05, 0.10, 0.25], "seed_base": 4000, "seeds": 10},
+    "SHARD": {"n_shards": 20, "lost": [1, 2, 5], "seed_base": 5000, "seeds": 10}
+  },
+  "ann": {"n_clusters": 256, "kmeans_seed": 0, "nprobe": 64},
+  "truth": {"bootstrap_B": 2000, "bootstrap_seed": 95},
+  "verdict": {
+    "go_limit": 0.25,
+    "nogo_limit": 0.5,
+    "family_ambiguous_max_share": 0.5,
+    "shard_min_realisations_each_class": 3,
+    "min_known_families_with_miss_rate": 2,
+    "robustness_min_samples": 6,
+    "robustness_budget": 160
+  },
+  "guard": {"flag": "--i-have-explicit-approval", "env": "SFRD_GATE_TEST_APPROVED=YES",
+            "marker": "experiments/final_gate_evaluation/GATE_TEST_EXECUTED"}
+}

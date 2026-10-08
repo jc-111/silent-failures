@@ -1,0 +1,160 @@
+{
+  "machine": {
+    "cpu": "arm",
+    "python": "3.12.10",
+    "torch": "2.14.1",
+    "torch_threads_default": 8,
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "setup": {
+    "window_size": 40,
+    "top_k_scored": 10,
+    "n_corpus": 57638,
+    "doc_variants": {
+      "random": "seeded random non-empty corpus docs",
+      "long": "seeded random docs from the longest 10% by characters (upper bound)"
+    }
+  },
+  "models": {
+    "tasb_params": 66362880,
+    "cross_encoder_params": 22713601,
+    "peak_rss_mb_after_loading_both": 746.6,
+    "peak_rss_mb_before_loading": 629.5
+  },
+  "timings": {
+    "threads_8": {
+      "live_encode_1_query": {
+        "median_ms": 25.799,
+        "p95_ms": 26.637,
+        "min_ms": 24.653,
+        "repeats": 30
+      },
+      "live_search_1_query": {
+        "median_ms": 5.647,
+        "p95_ms": 5.834,
+        "min_ms": 5.577,
+        "repeats": 30
+      },
+      "a3_encode_40_canaries_batched": {
+        "median_ms": 84.744,
+        "p95_ms": 96.453,
+        "min_ms": 78.273,
+        "repeats": 30
+      },
+      "a3_search_40_canaries": {
+        "median_ms": 28.983,
+        "p95_ms": 30.568,
+        "min_ms": 28.737,
+        "repeats": 30
+      },
+      "a3_rbo_40_canaries": {
+        "median_ms": 0.108,
+        "p95_ms": 0.11,
+        "min_ms": 0.108,
+        "repeats": 30
+      },
+      "a4_cross_encoder_400_pairs_random_docs": {
+        "median_ms": 2893.419,
+        "p95_ms": 3044.628,
+        "min_ms": 2790.51,
+        "repeats": 30
+      },
+      "a4_cross_encoder_400_pairs_long_docs": {
+        "median_ms": 8727.903,
+        "p95_ms": 10369.086,
+        "min_ms": 7488.97,
+        "repeats": 30
+      },
+      "a4_cross_encoder_100_pairs_random_docs": {
+        "median_ms": 1355.719,
+        "p95_ms": 1406.977,
+        "min_ms": 1088.471,
+        "repeats": 30
+      },
+      "a4_cross_encoder_100_pairs_long_docs": {
+        "median_ms": 2988.542,
+        "p95_ms": 3373.618,
+        "min_ms": 2462.764,
+        "repeats": 30
+      }
+    },
+    "threads_1": {
+      "live_encode_1_query": {
+        "median_ms": 23.238,
+        "p95_ms": 27.169,
+        "min_ms": 22.972,
+        "repeats": 10
+      },
+      "live_search_1_query": {
+        "median_ms": 5.536,
+        "p95_ms": 6.659,
+        "min_ms": 5.497,
+        "repeats": 10
+      },
+      "a3_encode_40_canaries_batched": {
+        "median_ms": 138.55,
+        "p95_ms": 141.812,
+        "min_ms": 135.493,
+        "repeats": 10
+      },
+      "a3_search_40_canaries": {
+        "median_ms": 30.203,
+        "p95_ms": 30.707,
+        "min_ms": 29.918,
+        "repeats": 10
+      },
+      "a3_rbo_40_canaries": {
+        "median_ms": 0.111,
+        "p95_ms": 0.146,
+        "min_ms": 0.11,
+        "repeats": 10
+      },
+      "a4_cross_encoder_400_pairs_random_docs": {
+        "median_ms": 8474.989,
+        "p95_ms": 8724.204,
+        "min_ms": 8097.909,
+        "repeats": 10
+      },
+      "a4_cross_encoder_400_pairs_long_docs": {
+        "median_ms": 23351.945,
+        "p95_ms": 24352.846,
+        "min_ms": 22741.827,
+        "repeats": 10
+      },
+      "a4_cross_encoder_100_pairs_random_docs": {
+        "median_ms": 2668.98,
+        "p95_ms": 2733.268,
+        "min_ms": 2585.09,
+        "repeats": 10
+      },
+      "a4_cross_encoder_100_pairs_long_docs": {
+        "median_ms": 5853.335,
+        "p95_ms": 6112.71,
+        "min_ms": 5634.26,
+        "repeats": 10
+      }
+    }
+  },
+  "model_calls_per_check": {
+    "S1_S2": {
+      "extra_encodes": 0,
+      "extra_searches": 0,
+      "cross_encoder_pairs": 0
+    },
+    "A3": {
+      "extra_encodes": 40,
+      "extra_searches": 40,
+      "cross_encoder_pairs": 0
+    },
+    "A4_r1.0": {
+      "extra_encodes": 0,
+      "extra_searches": 0,
+      "cross_encoder_pairs": 400
+    },
+    "A4_r0.25": {
+      "extra_encodes": 0,
+      "extra_searches": 0,
+      "cross_encoder_pairs": 100
+    }
+  }
+}

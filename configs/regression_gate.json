@@ -1,0 +1,62 @@
+{
+  "experiment": "exp9_regression_gate",
+  "status": "prospective protocol, frozen before any gate decision or gate performance was computed",
+  "question": "Can a small labeled canary set predict harmful retrieval-quality regressions on independent, unseen queries before a system update is deployed?",
+  "scope": "pre-deployment release check using relevance labels on canaries; NOT a live label-free monitor (Phase 1/2 question unchanged and not re-answered here)",
+  "inputs": {
+    "partition_manifest_sha256": "87bf51a250ba9226f260c36ef5d4732fbc2b32b65958794a2c56e476fa597920",
+    "label_only_config_sha256": "85da352c263dae38f29bcf85a1caa277a6ec6b1296af28a731d89de35cfb7eb4",
+    "canary_frame": "all 1,250 calibration-partition queries (labels from the official train qrels file)",
+    "evaluation_queries": "the 1,250-query development partition (never used by the gate)",
+    "never_loaded": ["healthy_validation", "official dev qrels", "official test"],
+    "dev_truth_source": "experiments/exp7_label_only_harm/per_query_dev.csv (frozen per-query deltas), M1 partial states derived from its M1 column"
+  },
+  "update_states": {
+    "NOOP": "C0 healthy re-encode (bitwise identical system)",
+    "C1": "L2-normalised query embeddings, full update (p = 1.0 only: every C1 prevalence has identical zero damage, so extra p levels would only pad the non-harmful count)",
+    "ANN": "IVF nprobe 64 as in the label-only stage",
+    "M1": {
+      "grid": [0.05, 0.10, 0.25, 0.50, 1.0],
+      "translation": "release-gate reading of the documented prevalence p: a candidate whose buggy mean-pooling path serves the fraction p of queries; a query takes the buggy path iff u_q < p with u_q = default_rng([90001, int(query_id)]).random(), identical for canary and evaluation queries (nested in p). p = 1.0 is exactly the documented full M1 state."
+    },
+    "R128": "f in {0.10, 0.25, 0.50} x seeds 0-9 plus f = 1.0, exactly the label-only construction",
+    "IDM": "f in {0.02, 0.05, 0.10, 0.25} x seeds 0-9, exactly the label-only construction",
+    "excluded": "query-mix shift (not a software update)",
+    "n_states": 79,
+    "cells": "family x severity: NOOP, C1, ANN, M1 x 5, R128 x 4, IDM x 4 = 16 cells"
+  },
+  "ground_truth": {
+    "estimand": "mean paired delta nDCG@10 (candidate minus healthy) over the 1,250 development queries",
+    "harmful": "true mean delta <= -delta",
+    "delta_primary": 0.02,
+    "delta_sensitivity": [0.01, 0.04],
+    "ambiguous_truth": "states whose development 95% query-bootstrap CI (B = 2000, seed 95) contains -delta; reported separately, never removed from primary counts"
+  },
+  "canaries": {
+    "budgets": [20, 40, 80, 160],
+    "samples_per_budget": 10,
+    "rule": "sample i of budget k = default_rng(90000 + 100*k + i).choice(1250 calibration queries, k, replace=False), sorted calibration order; preselected and saved before any gate decision"
+  },
+  "gate_rules": {
+    "primary_point": "block iff mean canary paired delta nDCG@10 <= -delta",
+    "secondary_confident_harm": "block iff one-sided 95% upper bound (mean + t_{0.95,k-1} * sd/sqrt(k)) <= -delta",
+    "secondary_confident_safe": "block unless one-sided 95% lower bound (mean - t_{0.95,k-1} * sd/sqrt(k)) > -delta",
+    "sd_zero": "bounds equal the mean"
+  },
+  "baselines": {
+    "S1": "Phase 1 rule on the canary set as the window: block iff |z_adj| > 1.959964 for the candidate's mean top-1 score, reference = calibration window pool healthy stats (n_ref = 1210), w = k",
+    "S2": "same with (s1 - s10)/s1",
+    "A3": "block iff any canary's top-10 differs from its healthy top-10",
+    "comparable_unit": "one decision per update state and canary sample, same canaries as the labeled gate",
+    "caveat": "canaries are calibration queries and partly overlap the S1/S2 reference pool"
+  },
+  "metrics": {
+    "per_budget_and_rule": "harmful blocked (TP), non-harmful blocked (FP), harmful missed (FN), over the 79 states; mean, min and max across the 10 canary samples",
+    "by_cell": "block rate per family x severity cell",
+    "agreement": "Spearman rho and mean absolute error between canary mean delta and true development delta across states",
+    "secondary": "same counts restricted to non-ambiguous states; delta sensitivity 0.01 / 0.04",
+    "cost": "per release check: k query encodes + k searches on the candidate (measured), plus k labeled queries (one-time judgments)"
+  },
+  "units_and_uncertainty": "update states are the units; realisations within a cell share queries and construction, so states are not independent and no CI over states is reported as if they were; canary-sample variation is reported as min-max across the 10 samples",
+  "stop_rule": "no expansion after results; no model training; no new datasets or fault families"
+}

@@ -1,0 +1,92 @@
+{
+ "short_limit": 128,
+ "doc_subsets_sha256": "9bb25aee4fa16940015d5f72e00b5dab203306b23b2dbf1e604dc1362017f0ee",
+ "corpus_maxlen128_sha256": "d939b9e0b94eb7e225e38a1879e77fa9f50d4b0400f0d05d818777991c6bf0f8",
+ "docs_longer_than_128_tokens": 5073,
+ "share_longer_than_128": 0.9788,
+ "row_change_vs_frozen": {
+  "bitwise_changed_rows": 5073,
+  "rows_changed_above_1e-4": 5073,
+  "max_abs_diff_rows_not_truncated": 0.0,
+  "min_max_abs_diff_rows_truncated": 0.0134468674659729
+ },
+ "selected_vs_changed_fraction": {
+  "seed0_f0.1": {
+   "selected_fraction": 0.0999,
+   "changed_fraction_of_corpus": 0.0976
+  },
+  "seed0_f0.25": {
+   "selected_fraction": 0.25,
+   "changed_fraction_of_corpus": 0.245
+  },
+  "seed0_f0.5": {
+   "selected_fraction": 0.5001,
+   "changed_fraction_of_corpus": 0.4901
+  },
+  "seed1_f0.1": {
+   "selected_fraction": 0.0999,
+   "changed_fraction_of_corpus": 0.098
+  },
+  "seed1_f0.25": {
+   "selected_fraction": 0.25,
+   "changed_fraction_of_corpus": 0.2441
+  },
+  "seed1_f0.5": {
+   "selected_fraction": 0.5001,
+   "changed_fraction_of_corpus": 0.4895
+  },
+  "seed2_f0.1": {
+   "selected_fraction": 0.0999,
+   "changed_fraction_of_corpus": 0.0984
+  },
+  "seed2_f0.25": {
+   "selected_fraction": 0.25,
+   "changed_fraction_of_corpus": 0.2454
+  },
+  "seed2_f0.5": {
+   "selected_fraction": 0.5001,
+   "changed_fraction_of_corpus": 0.491
+  },
+  "seed3_f0.1": {
+   "selected_fraction": 0.0999,
+   "changed_fraction_of_corpus": 0.0986
+  },
+  "seed3_f0.25": {
+   "selected_fraction": 0.25,
+   "changed_fraction_of_corpus": 0.2454
+  },
+  "seed3_f0.5": {
+   "selected_fraction": 0.5001,
+   "changed_fraction_of_corpus": 0.4881
+  },
+  "seed4_f0.1": {
+   "selected_fraction": 0.0999,
+   "changed_fraction_of_corpus": 0.0976
+  },
+  "seed4_f0.25": {
+   "selected_fraction": 0.25,
+   "changed_fraction_of_corpus": 0.2445
+  },
+  "seed4_f0.5": {
+   "selected_fraction": 0.5001,
+   "changed_fraction_of_corpus": 0.4876
+  }
+ },
+ "f1.0": {
+  "selected_fraction": 1.0,
+  "changed_fraction_of_corpus": 0.9788
+ },
+ "control_unchanged_settings_seed0_f0.5": {
+  "bitwise_identical_to_frozen": false,
+  "max_abs_diff": 1.9073486328125e-06,
+  "unselected_rows_bitwise_identical": true
+ },
+ "subset_alone_vs_fullcorpus_128_rows_seed0_f0.5": {
+  "bitwise_identical": true,
+  "max_abs_diff": 0.0
+ },
+ "construction_cost_s": {
+  "encode_full_corpus_128": 47.6,
+  "encode_control_subset_512_f0.5": 90.0
+ }
+}

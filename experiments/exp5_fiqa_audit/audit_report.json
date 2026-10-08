@@ -1,0 +1,299 @@
+{
+  "files_sha256": {
+    "corpus.jsonl": "ff593e4df9933955dc3af83be0c3fa28ac7465f627e08c2e53593e734d506517",
+    "qrels/dev.tsv": "03b27e547cd29dc721c3b93ce8ddd70df6b2d0ce954d8ef3659d386e8cd72c11",
+    "qrels/test.tsv": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44",
+    "qrels/train.tsv": "e46a99529aa61b12e086a5c057e4e0ecaeda9502e53d5fe855efce778f1ec59a",
+    "queries.jsonl": "eede1e61d4a0188940239b53ebc2da91f577a6a34679c812d1eb9090c29877bc"
+  },
+  "integrity": {
+    "n_docs": 57638,
+    "n_queries": 6648,
+    "duplicate_doc_ids": 0,
+    "duplicate_query_ids": 0,
+    "docs_empty_text": 38,
+    "docs_nonempty_title": 0,
+    "docs_nonempty_metadata": 0,
+    "queries_empty_text": 0,
+    "queries_nonempty_metadata": 0,
+    "queries_without_qrels": 0,
+    "qrels_headers": {
+      "train": [
+        "query-id",
+        "corpus-id",
+        "score"
+      ],
+      "dev": [
+        "query-id",
+        "corpus-id",
+        "score"
+      ],
+      "test": [
+        "query-id",
+        "corpus-id",
+        "score"
+      ]
+    },
+    "qrels_rows": {
+      "train": 14166,
+      "dev": 1238,
+      "test": 1706
+    },
+    "qrels_duplicate_pairs": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "qrels_unknown_query_ids": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "qrels_unknown_doc_ids": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "query_id_overlap_between_splits": {
+      "train-dev": 0,
+      "train-test": 0,
+      "dev-test": 0
+    }
+  },
+  "labels": {
+    "train": {
+      "n_queries": 5500,
+      "n_judgments": 14166,
+      "score_values": {
+        "1": 14166
+      },
+      "relevant_per_query": {
+        "n": 5500,
+        "min": 1,
+        "p10": 1,
+        "p50": 2,
+        "p90": 5,
+        "p99": 11,
+        "max": 23,
+        "mean": 2.58
+      },
+      "share_queries_with_1_relevant": 0.3671,
+      "relevant_per_query_hist": {
+        "1": 2019,
+        "2": 1478,
+        "3": 881,
+        "4": 460,
+        "5": 234,
+        "6": 146,
+        "7": 92,
+        "8": 53,
+        "9": 42,
+        "10": 95
+      }
+    },
+    "dev": {
+      "n_queries": 500,
+      "n_judgments": 1238,
+      "score_values": {
+        "1": 1238
+      },
+      "relevant_per_query": {
+        "n": 500,
+        "min": 1,
+        "p10": 1,
+        "p50": 2,
+        "p90": 5,
+        "p99": 10,
+        "max": 20,
+        "mean": 2.48
+      },
+      "share_queries_with_1_relevant": 0.4,
+      "relevant_per_query_hist": {
+        "1": 200,
+        "2": 134,
+        "3": 65,
+        "4": 46,
+        "5": 19,
+        "6": 13,
+        "7": 4,
+        "8": 4,
+        "9": 8,
+        "10": 7
+      }
+    },
+    "test": {
+      "n_queries": 648,
+      "n_judgments": 1706,
+      "score_values": {
+        "1": 1706
+      },
+      "relevant_per_query": {
+        "n": 648,
+        "min": 1,
+        "p10": 1,
+        "p50": 2,
+        "p90": 5,
+        "p99": 10,
+        "max": 15,
+        "mean": 2.63
+      },
+      "share_queries_with_1_relevant": 0.3395,
+      "relevant_per_query_hist": {
+        "1": 220,
+        "2": 184,
+        "3": 103,
+        "4": 56,
+        "5": 29,
+        "6": 20,
+        "7": 13,
+        "8": 8,
+        "9": 3,
+        "10": 12
+      }
+    }
+  },
+  "duplicates": {
+    "query_text_duplicate_groups": 0,
+    "queries_in_duplicate_groups": 0,
+    "cross_split_duplicate_groups": {},
+    "duplicate_groups_with_identical_qrels": 0,
+    "doc_text_duplicate_groups": 3,
+    "docs_in_duplicate_groups": 42,
+    "relevant_docs_with_duplicate_text": 42,
+    "examples_cross_split": []
+  },
+  "siblings": {
+    "train": {
+      "queries_with_sibling_in": {
+        "none": 5500
+      }
+    },
+    "dev": {
+      "queries_with_sibling_in": {
+        "none": 500
+      }
+    },
+    "test": {
+      "queries_with_sibling_in": {
+        "none": 648
+      }
+    },
+    "groups_train": {
+      "n_groups": 5500,
+      "size": {
+        "n": 5500,
+        "min": 1,
+        "p10": 1,
+        "p50": 1,
+        "p90": 1,
+        "p99": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "singletons": 5500,
+      "largest_group_share": 0.0002
+    },
+    "groups_dev": {
+      "n_groups": 500,
+      "size": {
+        "n": 500,
+        "min": 1,
+        "p10": 1,
+        "p50": 1,
+        "p90": 1,
+        "p99": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "singletons": 500,
+      "largest_group_share": 0.002
+    },
+    "groups_test": {
+      "n_groups": 648,
+      "size": {
+        "n": 648,
+        "min": 1,
+        "p10": 1,
+        "p50": 1,
+        "p90": 1,
+        "p99": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "singletons": 648,
+      "largest_group_share": 0.0015
+    },
+    "groups_train+dev": {
+      "n_groups": 6000,
+      "size": {
+        "n": 6000,
+        "min": 1,
+        "p10": 1,
+        "p50": 1,
+        "p90": 1,
+        "p99": 1,
+        "max": 1,
+        "mean": 1
+      },
+      "singletons": 6000,
+      "largest_group_share": 0.0002
+    },
+    "cross_split_groups": {}
+  },
+  "lengths": {
+    "corpus": {
+      "n": 57638,
+      "tokens": {
+        "n": 57638,
+        "min": 2,
+        "p10": 58,
+        "p50": 120,
+        "p90": 371,
+        "p99": 838,
+        "max": 3599,
+        "mean": 177.12
+      },
+      "share_over_128": 0.4681,
+      "share_over_512": 0.0419
+    },
+    "relevant_docs_train_dev": {
+      "n": 15404,
+      "tokens": {
+        "n": 15404,
+        "min": 2,
+        "p10": 57,
+        "p50": 176,
+        "p90": 468,
+        "p99": 993,
+        "max": 3599,
+        "mean": 232.06
+      },
+      "share_over_128": 0.6522,
+      "share_over_512": 0.0798
+    },
+    "query_tokens": {
+      "train": {
+        "n": 5500,
+        "min": 4,
+        "p10": 9,
+        "p50": 15,
+        "p90": 23,
+        "p99": 31,
+        "max": 42,
+        "mean": 15.38
+      },
+      "dev": {
+        "n": 500,
+        "min": 4,
+        "p10": 9,
+        "p50": 15,
+        "p90": 24,
+        "p99": 31,
+        "max": 42,
+        "mean": 15.57
+      }
+    },
+    "docs_relevant_to_any_split": 17110,
+    "share_corpus_relevant_to_any_split": 0.2969
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "experiment": "exp8_detection_pilot",
+  "status": "pre-registered before any detector output was computed on FiQA",
+  "inputs": {
+    "label_only_config": "configs/phase2_label_only.json",
+    "label_only_config_sha256": "85da352c263dae38f29bcf85a1caa277a6ec6b1296af28a731d89de35cfb7eb4",
+    "partition_manifest_sha256": "87bf51a250ba9226f260c36ef5d4732fbc2b32b65958794a2c56e476fa597920",
+    "canary_sets": "data/splits/fiqa_phase2_canary_sets_seed70003.json",
+    "prep_config": "configs/phase2_prep.json",
+    "never_loaded": ["healthy_validation", "official dev qrels", "official test"]
+  },
+  "partitions_used": {
+    "development": "evaluation of all detectors (1,250 queries)",
+    "calibration_window_pool": "healthy reference statistics (n_ref = 1210) and healthy thresholds",
+    "calibration_canaries": "primary A3 canary set (40)",
+    "canary_sensitivity_sets": "29 sets from the calibration window pool; A3 canary-selection sensitivity only",
+    "lr_train": "Logistic Regression training only (2,000 queries)"
+  },
+  "harm": {
+    "delta": 0.02,
+    "sensitivity": [0.01, 0.04],
+    "label": "window delta nDCG@10 <= -delta, paired against H on the same queries",
+    "note": "delta = 0.02 in a 40-query window equals a summed per-query loss of 0.8 nDCG@10; it is not exactly one query losing a relevant hit"
+  },
+  "conditions": {
+    "development": "exactly the label-only states (H, C0, M1 and C1 at p grid, R128 seeds 0-9 + f = 1.0, IDM seeds 0-9, ANN nprobe 64) plus QMIX",
+    "QMIX": "healthy windows drawn only from the shortest or the longest quartile of development queries by TAS-B token count (1000 overlapping windows each, default_rng(80021) and default_rng(80022)); damage 0 by construction",
+    "lr_train": "H, C1 and M1 at the same p grid, R128 f in {0.10, 0.25, 0.50} x seeds 100-102 plus f = 1.0, IDM f in {0.02, 0.05, 0.10, 0.25} x seeds 200-202, ANN (same IVF, nprobe 64); realisation seeds disjoint from development"
+  },
+  "primary_conditions": {
+    "list": ["M1 p=0.50", "M1 p=1.0", "R128 f=1.0", "IDM f=0.05", "IDM f=0.10"],
+    "eligibility_note": "chosen by the label-only adequacy check on development damage labels before any detector evaluation; eligibility is not itself a confirmatory finding",
+    "descriptive": "the other 8 fault conditions, all controls, and delta sensitivity"
+  },
+  "windows": {
+    "w": 40,
+    "development_overlapping": "sample_windows(1250, 40, 1000, default_rng(70001)) (same as label-only)",
+    "development_disjoint": "default_rng(70002).permutation(1250)[:1240] as 31 x 40 (same as label-only)",
+    "calibration_healthy": "sample_windows(1210, 40, 1000, default_rng(80001))",
+    "lr_train": "sample_windows(2000, 40, 300, default_rng(80002 + state index)) per training state",
+    "exposure": "M1/C1: first round(p*w) positions; index-side and ANN: all positions"
+  },
+  "signals": {
+    "S1": "per-query top-1 dense score; window mean; z_adj = (T - mu_ref)/(sd_ref*sqrt(1/w + 1/n_ref)); anomaly |z_adj| (Phase 1 definition)",
+    "S2": "per-query (s1 - s10)/s1; same window z_adj; anomaly |z_adj|",
+    "A4": {
+      "per_query": "mean cross-encoder logit over the query's dense top-10 docs (pinned MiniLM-L6, max_length 512)",
+      "window_r0.25": "mean over 10 positions per window drawn by default_rng(80011).choice(40, 10, replace=False) per window, independent of exposure order; z_adj with w = 10; anomaly |z_adj| (primary A4)",
+      "window_r1.0": "mean over all 40 positions; cost and detection reference only"
+    },
+    "A3": {
+      "per_canary": "1 - normalised RBO@10 (p = 0.9, divided by 1 - 0.9^10) between the canary's top-10 under the state and its frozen healthy top-10",
+      "per_check": "mean over the 40 canaries; for M1/C1 at prevalence p each canary is exposed independently with probability p per check (default_rng(80031 + window index)), canaries sharing the live routing path; index-side and ANN states give one constant value per state",
+      "alarm": "A3 > 0 (any top-10 change); healthy A3 is 0 by construction, so no calibrated false-alarm rate exists",
+      "unit": "system state (x canary set for sensitivity); live windows add no independent A3 information"
+    }
+  },
+  "untrained_combination": {
+    "score": "max over S1, S2, A4(r=0.25) of the healthy-calibration percentile of each anomaly score, plus 1 if A3 > 0",
+    "alarm": "score above its 95th percentile on healthy calibration windows"
+  },
+  "logistic_regression": {
+    "features": ["signed z_S1", "signed z_S2", "signed z_A4 (r=0.25)", "A3"],
+    "model": "StandardScaler + LogisticRegression(C=1.0, penalty l2, lbfgs, max_iter 1000, no class weights); no hyperparameter tuning",
+    "training": "all lr_train windows of all lr_train states with lr_train harm labels",
+    "variants": "LR-all; leave-one-family-out LR-noM1, LR-noR128, LR-noIDM (that family's lr_train states removed), each evaluated on the held-out family's development conditions",
+    "threshold": "95th percentile of LR score on healthy calibration windows"
+  },
+  "thresholds": {
+    "common_rule": "per detector, 95th percentile of its anomaly score on the 1000 healthy calibration windows (target 5% healthy alarms; a calibration target, not a validated guarantee)",
+    "phase1_rule": "S1/S2 also reported at |z_adj| > 1.959964"
+  },
+  "metrics": {
+    "primary": [
+      "within-severity harm AUROC (harmful vs non-harmful windows of the same condition), per primary condition; index-side f < 1 averaged over realisations",
+      "harm TPR and non-harmful alarm rate at the common threshold, per primary condition and averaged with equal condition weight",
+      "control alarm rates: development healthy, C1 by p, QMIX short/long, ANN harmful vs non-harmful windows",
+      "cost per check (benchmark plus measured cross-encoder throughput)"
+    ],
+    "descriptive": ["the 8 flagged conditions", "delta sensitivity 0.01 / 0.04", "exposure AUROC (exposed vs healthy windows)", "Spearman rho of anomaly score with window delta within condition", "A3 across 30 canary sets"]
+  },
+  "uncertainty": {
+    "query_bootstrap": "B = 200, default_rng(81): resample development queries with replacement and redraw windows from the resampled pool; index-side realisations resampled with replacement in each replicate",
+    "conditioning": "CIs are conditional on the fitted LR, calibration reference and thresholds",
+    "paired_differences": "detector minus the better of S1/S2 (by point estimate) per metric, same bootstrap replicates",
+    "A3": "state-level; reported as alarm per state and fraction of the 30 canary sets alarming, never as window-level confidence"
+  },
+  "go_no_go": {
+    "A3": "GO as harm detector only if its harm TPR on index-side primary conditions exceeds the better of S1/S2 (CI lower bound > 0) AND its alarm rate on harmful windows exceeds that on non-harmful ranking-change windows; STOP as harm detector (keep as change/integrity check) if non-harmful ranking changes alarm as often as harmful ones",
+    "A4": "GO if within-severity harm AUROC beats the better of S1/S2 (CI of difference > 0) on primary conditions, control alarm rates stay near the healthy rate, at r = 0.25; STOP if no gain",
+    "LR": "GO if on held-out families (leave-one-family-out) harm TPR beats both the best single signal and the untrained combination (CI of difference > 0); STOP if it does not beat the untrained combination",
+    "otherwise": "INCONCLUSIVE, reported to the user without expanding the pilot"
+  }
+}

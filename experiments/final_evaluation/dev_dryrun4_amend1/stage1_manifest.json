@@ -1,0 +1,56 @@
+{
+ "stage1_sha256": "6f8c77a60eb3517810ec514127f15ee8b2e37a6b5bf496fb57b78229cac62e0c",
+ "n_eval": 323,
+ "ref_stats": {
+  "primary": {
+   "S1": [
+    103.10782054239068,
+    5.006321613995133,
+    484
+   ],
+   "S2": [
+    0.057099747097777674,
+    0.03188120661770981,
+    484
+   ]
+  },
+  "option_b": {
+   "S1": [
+    102.88529833483771,
+    4.959183973478364,
+    317
+   ],
+   "S2": [
+    0.056454173015433,
+    0.03161623491336485,
+    317
+   ]
+  }
+ },
+ "C0_bitwise_equal_H": true,
+ "calibration_embeddings_hash_match": true,
+ "c1_vs_h_rmargin_max_abs_diff": 2.575246847463797e-06,
+ "query_embedding_sha256": {
+  "H": "2dc240e4937316ac86242372c2d48d6084c1ad6f77bad8bae8d46f9ff51411c5",
+  "M1": "f822e07e3e2bd6e265dece2b7669104587fd92fc63d6c0505eb451632f25f098",
+  "C1": "a889237eb0ab59fe780018816e0913b869b49899c13a19ac47c44ef0082c9773"
+ },
+ "cost": {
+  "M1_construction_encode_s": 0.935,
+  "R128_construction_s_recorded": {
+   "encode_full_corpus_128": 47.6,
+   "encode_control_subset_512_f0.5": 90.0
+  },
+  "healthy_query_encode_latency_ms": {
+   "median": 26.06,
+   "p95": 27.7
+  },
+  "search_latency_ms": {
+   "median": 1.785,
+   "p95": 1.933
+  },
+  "detector_overhead_us_per_40q_window": 8.63,
+  "detector_state": "mu, sd, n_ref per detector + running window sum",
+  "extra_model_calls": 0
+ }
+}

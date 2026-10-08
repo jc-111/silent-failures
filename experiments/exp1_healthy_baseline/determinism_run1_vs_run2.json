@@ -1,0 +1,54 @@
+{
+  "runs": [
+    "run1",
+    "run2"
+  ],
+  "corpus.npy": {
+    "bitwise_identical": true,
+    "max_abs_diff": 0.0
+  },
+  "dev_queries.npy": {
+    "bitwise_identical": true,
+    "max_abs_diff": 0.0
+  },
+  "run_file_identical": true,
+  "per_query_csv_identical": true,
+  "summary_identical": true,
+  "outputs_sha256_identical": true,
+  "timings": {
+    "run1": {
+      "model_load_s": 0.15,
+      "corpus_encode_s": 181.506,
+      "corpus_encode_cpu_s": 607.264,
+      "dev_query_encode_batch_s": 1.048,
+      "exact_search_all_dev_s": 0.11,
+      "query_encode_latency_ms": {
+        "median": 31.44,
+        "p95": 34.64
+      },
+      "search_latency_ms": {
+        "median": 1.935,
+        "p95": 2.197
+      }
+    },
+    "run2": {
+      "model_load_s": 0.119,
+      "corpus_encode_s": 178.069,
+      "corpus_encode_cpu_s": 617.291,
+      "dev_query_encode_batch_s": 1.013,
+      "exact_search_all_dev_s": 0.109,
+      "query_encode_latency_ms": {
+        "median": 31.33,
+        "p95": 34.45
+      },
+      "search_latency_ms": {
+        "median": 1.865,
+        "p95": 2.031
+      }
+    }
+  },
+  "peak_rss_mb": {
+    "run1": 2380.0,
+    "run2": 2374.1
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "n_queries": 1250,
+ "queries_top10_order_differs": [
+  {
+   "query_id": "842",
+   "top10_set_differs": false,
+   "float64_top10_H": [
+    39316,
+    15151,
+    47248,
+    8042,
+    41012,
+    11278,
+    41704,
+    45354,
+    6139,
+    56803
+   ],
+   "H_matches_float64": false,
+   "C1_matches_float64": true,
+   "swaps": [
+    {
+     "rank": 6,
+     "doc_H": 41704,
+     "doc_C1": 11278,
+     "float32_gap_H_scale": -8.392333984375e-05,
+     "float32_gap_C1_scale": -7.62939453125e-06,
+     "float64_gap_relative": -1.0851558425366774e-06,
+     "float32_eps_relative": 1.1920928955078125e-07
+    },
+    {
+     "rank": 7,
+     "doc_H": 11278,
+     "doc_C1": 41704,
+     "float32_gap_H_scale": 8.392333984375e-05,
+     "float32_gap_C1_scale": 7.62939453125e-06,
+     "float64_gap_relative": 1.0851546649747527e-06,
+     "float32_eps_relative": 1.1920928955078125e-07
+    }
+   ]
+  },
+  {
+   "query_id": "8553",
+   "top10_set_differs": true,
+   "float64_top10_H": [
+    32494,
+    6391,
+    8593,
+    8935,
+    18733,
+    8887,
+    45522,
+    36362,
+    41625,
+    17978
+   ],
+   "H_matches_float64": false,
+   "C1_matches_float64": true,
+   "swaps": [
+    {
+     "rank": 10,
+     "doc_H": 25082,
+     "doc_C1": 17978,
+     "float32_gap_H_scale": 3.0517578125e-05,
+     "float32_gap_C1_scale": -4.76837158203125e-06,
+     "float64_gap_relative": -1.216550547986815e-07,
+     "float32_eps_relative": 1.1920928955078125e-07
+    }
+   ]
+  }
+ ],
+ "queries_top100_order_differs": 188,
+ "conclusion": "float32 near-ties, not a retrieval bug: swapped docs differ by a float64 relative gap of about 1-9 float32 epsilons; in both queries the float64 order matches C1, so the stored float32 H order is the one perturbed by batched-matmul rounding. Damage is unaffected at this precision; stored runs unchanged."
+}

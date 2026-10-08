@@ -1,0 +1,252 @@
+{
+ "1_healthy_fpr": {
+  "exp3_pilot2_fixed_split_adjusted_healthy_alarm_w40": {
+   "S1": 0.015,
+   "S2": 0.031
+  },
+  "exp4_fixed_split_healthy_alarm_w40": {
+   "S1": 0.015,
+   "S2": 0.031
+  },
+  "exp3_random_split_unconditional_w40": {
+   "S1": 0.0785,
+   "S2": 0.0837
+  },
+  "windows_and_reference_identical_between_exp3_pilot_and_exp4": true,
+  "seed0_split_percentile_among_random_splits": {
+   "S1": 0.226,
+   "S2": 0.472
+  },
+  "random_split_alarm_quantiles_p10_p50_p90": {
+   "S1": [
+    0.008,
+    0.037,
+    0.2082
+   ],
+   "S2": [
+    0.008,
+    0.034,
+    0.212
+   ]
+  }
+ },
+ "2_quality_uncertainty": {
+  "0.1": {
+   "seed0": {
+    "mean_delta_ndcg": -0.0092,
+    "conditional_ci95": [
+     -0.0212,
+     0.0017
+    ]
+   },
+   "seed1": {
+    "mean_delta_ndcg": -0.0047,
+    "conditional_ci95": [
+     -0.0109,
+     0.0009
+    ]
+   },
+   "seed2": {
+    "mean_delta_ndcg": -0.0155,
+    "conditional_ci95": [
+     -0.0308,
+     -0.0036
+    ]
+   },
+   "seed3": {
+    "mean_delta_ndcg": -0.0091,
+    "conditional_ci95": [
+     -0.024,
+     0.0028
+    ]
+   },
+   "seed4": {
+    "mean_delta_ndcg": -0.0066,
+    "conditional_ci95": [
+     -0.0226,
+     0.0042
+    ]
+   },
+   "between_seed_sd": 0.0041,
+   "mean_conditional_ci_width": 0.0231,
+   "reported_hierarchical_ci": [
+    -0.0185,
+    -0.0019
+   ]
+  },
+  "0.25": {
+   "seed0": {
+    "mean_delta_ndcg": -0.0271,
+    "conditional_ci95": [
+     -0.0502,
+     -0.0075
+    ]
+   },
+   "seed1": {
+    "mean_delta_ndcg": -0.0193,
+    "conditional_ci95": [
+     -0.0373,
+     -0.0004
+    ]
+   },
+   "seed2": {
+    "mean_delta_ndcg": -0.0213,
+    "conditional_ci95": [
+     -0.0414,
+     -0.0038
+    ]
+   },
+   "seed3": {
+    "mean_delta_ndcg": -0.0228,
+    "conditional_ci95": [
+     -0.0421,
+     -0.0074
+    ]
+   },
+   "seed4": {
+    "mean_delta_ndcg": -0.0223,
+    "conditional_ci95": [
+     -0.0443,
+     -0.002
+    ]
+   },
+   "between_seed_sd": 0.0029,
+   "mean_conditional_ci_width": 0.0388,
+   "reported_hierarchical_ci": [
+    -0.0356,
+    -0.0109
+   ]
+  },
+  "0.5": {
+   "seed0": {
+    "mean_delta_ndcg": -0.0274,
+    "conditional_ci95": [
+     -0.0572,
+     -0.0028
+    ]
+   },
+   "seed1": {
+    "mean_delta_ndcg": -0.0252,
+    "conditional_ci95": [
+     -0.0502,
+     -0.002
+    ]
+   },
+   "seed2": {
+    "mean_delta_ndcg": -0.0328,
+    "conditional_ci95": [
+     -0.0561,
+     -0.0116
+    ]
+   },
+   "seed3": {
+    "mean_delta_ndcg": -0.0285,
+    "conditional_ci95": [
+     -0.0499,
+     -0.0107
+    ]
+   },
+   "seed4": {
+    "mean_delta_ndcg": -0.0405,
+    "conditional_ci95": [
+     -0.0684,
+     -0.0146
+    ]
+   },
+   "between_seed_sd": 0.0061,
+   "mean_conditional_ci_width": 0.048,
+   "reported_hierarchical_ci": [
+    -0.0503,
+    -0.0124
+   ]
+  }
+ },
+ "3_changed_fraction_and_label_independence": {
+  "0.1": {
+   "seed0": {
+    "selected_fraction": 0.0999,
+    "changed_fraction": 0.0976,
+    "dev_relevant_docs_selected_fraction": 0.1053
+   },
+   "seed1": {
+    "selected_fraction": 0.0999,
+    "changed_fraction": 0.098,
+    "dev_relevant_docs_selected_fraction": 0.081
+   },
+   "seed2": {
+    "selected_fraction": 0.0999,
+    "changed_fraction": 0.0984,
+    "dev_relevant_docs_selected_fraction": 0.1012
+   },
+   "seed3": {
+    "selected_fraction": 0.0999,
+    "changed_fraction": 0.0986,
+    "dev_relevant_docs_selected_fraction": 0.1134
+   },
+   "seed4": {
+    "selected_fraction": 0.0999,
+    "changed_fraction": 0.0976,
+    "dev_relevant_docs_selected_fraction": 0.081
+   }
+  },
+  "0.25": {
+   "seed0": {
+    "selected_fraction": 0.25,
+    "changed_fraction": 0.245,
+    "dev_relevant_docs_selected_fraction": 0.2753
+   },
+   "seed1": {
+    "selected_fraction": 0.25,
+    "changed_fraction": 0.2441,
+    "dev_relevant_docs_selected_fraction": 0.2632
+   },
+   "seed2": {
+    "selected_fraction": 0.25,
+    "changed_fraction": 0.2454,
+    "dev_relevant_docs_selected_fraction": 0.2308
+   },
+   "seed3": {
+    "selected_fraction": 0.25,
+    "changed_fraction": 0.2454,
+    "dev_relevant_docs_selected_fraction": 0.2429
+   },
+   "seed4": {
+    "selected_fraction": 0.25,
+    "changed_fraction": 0.2445,
+    "dev_relevant_docs_selected_fraction": 0.2146
+   }
+  },
+  "0.5": {
+   "seed0": {
+    "selected_fraction": 0.5001,
+    "changed_fraction": 0.4901,
+    "dev_relevant_docs_selected_fraction": 0.498
+   },
+   "seed1": {
+    "selected_fraction": 0.5001,
+    "changed_fraction": 0.4895,
+    "dev_relevant_docs_selected_fraction": 0.4939
+   },
+   "seed2": {
+    "selected_fraction": 0.5001,
+    "changed_fraction": 0.491,
+    "dev_relevant_docs_selected_fraction": 0.5061
+   },
+   "seed3": {
+    "selected_fraction": 0.5001,
+    "changed_fraction": 0.4881,
+    "dev_relevant_docs_selected_fraction": 0.4211
+   },
+   "seed4": {
+    "selected_fraction": 0.5001,
+    "changed_fraction": 0.4876,
+    "dev_relevant_docs_selected_fraction": 0.4615
+   }
+  },
+  "1.0": {
+   "selected_fraction": 1.0,
+   "changed_fraction": 0.9788
+  }
+ },
+ "3_note": "Subsets = numpy default_rng(seed).permutation(n_docs)[:round(f*n)]; generated in prepare_exp4_reindex.py before any qrels were loaded in that script; selection uses no labels. dev_relevant_docs_selected_fraction is a post-hoc descriptive check only."
+}

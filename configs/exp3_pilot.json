@@ -1,0 +1,17 @@
+{
+  "experiment": "exp3_label_free_detection_pilot",
+  "split": "dev only",
+  "baseline_config": "configs/exp1_baseline.json",
+  "frozen_corpus_dir": "experiments/exp1_healthy_baseline/run1",
+  "exp2_pilot_dir": "experiments/exp2_embedding_mismatch/pilot1",
+  "conditions": {"healthy": "C0_healthy_repeat", "fault": "M1_mean_pooling", "benign_control": "C1_query_l2_normalised"},
+  "window_sizes": [40, 20],
+  "primary_window_size": 40,
+  "prevalence": [0.0, 0.05, 0.10, 0.25, 0.50, 1.0],
+  "detectors": {"S1": "mean top-1 score", "S2": "mean (s1 - s10) / s1"},
+  "alarm_rule": "|z| > 1.959964 (nominal two-sided 5%, iid-normal approximation; provisional)",
+  "folds": {"n": 2, "seed": 0, "unit": "sibling group (shared relevant doc)"},
+  "windows_point_estimate": 1000,
+  "window_seed_rule": "1000 * w + direction_index",
+  "bootstrap": {"replicates": 300, "windows_per_condition": 500, "seed": 7, "unit": "sibling group, both folds"}
+}

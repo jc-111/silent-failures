@@ -1,0 +1,107 @@
+{
+  "status": "FROZEN 2026-10-07 before test access",
+  "protocol_doc": "experiments/final_evaluation/PROTOCOL_FROZEN.md",
+  "retrieval_config": "configs/exp1_baseline.json",
+  "retrieval_config_sha256": "9cf397e604b29576fd98a90ba6cdaf296255b3c35e57ac4f3a060efe6b5f4bd6",
+  "frozen_corpus_embeddings_sha256": "6985c8c0ab2909fef288fd426e194c20a034fba1f9e6b885f10628723d4614f0",
+  "split_file": "data/splits/scifact_optA_dev40_seed0.json",
+  "split_sha256": "86c69236df339603c347168f8b5766fa79c01b8bdd0df22d78b87cada6b5d106",
+  "no_sibling_test_source": "experiments/exp0_dataset_validation/label_overlap_audit.json",
+  "no_sibling_test_source_sha256": "c1f9623db09c8a7571fc415e5158ad72e01eb46e33dbee8f75969ad91d370b99",
+  "reference": {
+    "primary": "calibration (484)",
+    "option_b": "calibration_option_b (317)",
+    "n_ref_primary": 484,
+    "n_ref_option_b": 317
+  },
+  "detectors": {
+    "S1": "s1",
+    "S2": "(s1-s10)/s1",
+    "window_stat": "mean",
+    "z": "(T-mu_ref)/(sd_ref*sqrt(1/w+1/n_ref))",
+    "direction": "two-sided |z|",
+    "alarm_threshold": 1.959963984540054,
+    "monitoring_py_sha256": "4031ae6558d9dbddd44601aaced0dda7094a5833a9f524e2f6455a6b6a939fd5",
+    "encoding_py_sha256": "20c30434a00962ff111288f250c7b25d149431c2931c8959072f33a386c02cdb",
+    "metrics_py_sha256": "123f860a53b2fff5e7addac03bf7281b73d85636317739d2d6387c1a2ad19d1b",
+    "retrieval_py_sha256": "82dd2822f1f9f448c89b3d679c2ae94ee821df0d3260d233ece76f58a03e1196"
+  },
+  "scenarios": {
+    "M1": {
+      "prevalence": [
+        0,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ]
+    },
+    "C1": {
+      "prevalence": [
+        0,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ]
+    },
+    "R128": {
+      "f": [
+        0,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "doc_subsets": "experiments/exp4_second_scenario/frozen/doc_subsets.json",
+      "doc_subsets_sha256": "9bb25aee4fa16940015d5f72e00b5dab203306b23b2dbf1e604dc1362017f0ee",
+      "corpus_maxlen128_sha256": "d939b9e0b94eb7e225e38a1879e77fa9f50d4b0400f0d05d818777991c6bf0f8"
+    },
+    "R128_ctrl": {
+      "file": "experiments/exp4_second_scenario/frozen/embeddings/control_unchanged_seed0_f0.5.npy",
+      "sha256": "e5b77bcad34c286a9bd2ba3a3828ac34ded8ce9a38dbaf64ebb2750d3e7898c8"
+    },
+    "C0": {}
+  },
+  "windows": {
+    "sizes": [
+      40,
+      20
+    ],
+    "primary": 40,
+    "n_overlapping": 1000,
+    "seed_rule_test": "1000*w+2",
+    "seed_rule_no_sibling": "1000*w+3",
+    "disjoint_seed_rule": "500+10*w+2"
+  },
+  "bootstrap": {
+    "test_groups_quality": {
+      "B": 2000,
+      "seed": 41
+    },
+    "test_groups_detector": {
+      "B": 500,
+      "windows": 500,
+      "seed": 41
+    },
+    "calibration_reference": {
+      "B": 1000,
+      "seed": 43
+    },
+    "r128_hierarchical": {
+      "seed": 47
+    }
+  },
+  "binary_damage_threshold": null,
+  "harm_auroc": false,
+  "detection_delay": false
+}

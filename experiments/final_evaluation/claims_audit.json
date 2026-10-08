@@ -1,0 +1,1083 @@
+{
+ "n_claims": 139,
+ "mismatches": 0,
+ "claims": [
+  {
+   "id": "dev_n",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 323,
+   "actual": 323,
+   "ok": true
+  },
+  {
+   "id": "dev_groups",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 212,
+   "actual": 212,
+   "ok": true
+  },
+  {
+   "id": "dev_healthy_ndcg",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.6825,
+   "actual": 0.6825,
+   "ok": true
+  },
+  {
+   "id": "dev_healthy_recall",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.7862,
+   "actual": 0.7862,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_dndcg",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0771,
+   "actual": -0.0771,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_dndcg_ci",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": [
+    -0.1077,
+    -0.0509
+   ],
+   "actual": [
+    -0.1077,
+    -0.0509
+   ],
+   "ok": true
+  },
+  {
+   "id": "dev_M1_drecall",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0753,
+   "actual": -0.0753,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_harmed",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 84,
+   "actual": 84,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_unchanged",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 224,
+   "actual": 224,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_improved",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 15,
+   "actual": 15,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f1_dndcg",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0708,
+   "actual": -0.0708,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f1_ci",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": [
+    -0.1064,
+    -0.0378
+   ],
+   "actual": [
+    -0.1064,
+    -0.0378
+   ],
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f1_harmed",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 74,
+   "actual": 74,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f1_improved",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 36,
+   "actual": 36,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f0.1",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.009,
+   "actual": -0.009,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f0.1_ci",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": [
+    -0.0177,
+    -0.0017
+   ],
+   "actual": [
+    -0.0177,
+    -0.0017
+   ],
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f0.25",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0225,
+   "actual": -0.0225,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f0.5",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0309,
+   "actual": -0.0309,
+   "ok": true
+  },
+  {
+   "id": "dev_C1_dndcg",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.0,
+   "actual": 0.0,
+   "ok": true
+  },
+  {
+   "id": "dev_checks_C1_top10",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": true,
+   "actual": true,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_healthy_cond",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.081,
+   "actual": 0.081,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_healthy_uncond",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.0998,
+   "actual": 0.0998,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_healthy_uncond_p10p90",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": [
+    0.046,
+    0.1851
+   ],
+   "actual": [
+    0.046,
+    0.1851
+   ],
+   "ok": true
+  },
+  {
+   "id": "dev_S2_healthy_uncond",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.0929,
+   "actual": 0.0929,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_healthy_uncond_p10p90",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": [
+    0.03,
+    0.187
+   ],
+   "actual": [
+    0.03,
+    0.187
+   ],
+   "ok": true
+  },
+  {
+   "id": "dev_S1_disjoint",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0,
+   "actual": 0,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_M1_.25_shift",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -2.5477,
+   "actual": -2.5477,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_M1_.25_alarm",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.524,
+   "actual": 0.524,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_M1_.25_abs",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.8358,
+   "actual": 0.8358,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_M1_.25_signed",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.9688,
+   "actual": 0.9688,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_M1_.25_shift",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.8752,
+   "actual": -0.8752,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_M1_.25_alarm",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.026,
+   "actual": 0.026,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_M1_.25_abs",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.4268,
+   "actual": 0.4268,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_M1_.25_signed",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.7559,
+   "actual": 0.7559,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_M1_.5_alarm",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.169,
+   "actual": 0.169,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_C1_.05_alarm",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.998,
+   "actual": 0.998,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_C1_.05_auroc",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.9993,
+   "actual": 0.9993,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_C1_.05_alarm",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.077,
+   "actual": 0.077,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_R128_f1_shift",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.7874,
+   "actual": -0.7874,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_R128_f1_alarm",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.066,
+   "actual": 0.066,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_R128_f1_signed",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.7059,
+   "actual": 0.7059,
+   "ok": true
+  },
+  {
+   "id": "dev_S1_R128_f1_abs",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.4688,
+   "actual": 0.4688,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_R128_f1_shift",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.0647,
+   "actual": 0.0647,
+   "ok": true
+  },
+  {
+   "id": "dev_S2_R128_f1_signed",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.4815,
+   "actual": 0.4815,
+   "ok": true
+  },
+  {
+   "id": "dev_optB_S1_uncond",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.1489,
+   "actual": 0.1489,
+   "ok": true
+  },
+  {
+   "id": "dev_optB_S2_uncond",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.1156,
+   "actual": 0.1156,
+   "ok": true
+  },
+  {
+   "id": "dev_detector_us",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 8.72,
+   "actual": 8.68,
+   "ok": true
+  },
+  {
+   "id": "dev_encode_ms",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 25.75,
+   "actual": 25.75,
+   "ok": true
+  },
+  {
+   "id": "dev_search_ms",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 1.787,
+   "actual": 1.781,
+   "ok": true
+  },
+  {
+   "id": "test_n",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 300,
+   "actual": 300,
+   "ok": true
+  },
+  {
+   "id": "test_groups",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 247,
+   "actual": 247,
+   "ok": true
+  },
+  {
+   "id": "test_healthy_ndcg",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.6428,
+   "actual": 0.6428,
+   "ok": true
+  },
+  {
+   "id": "test_healthy_recall",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.7615,
+   "actual": 0.7615,
+   "ok": true
+  },
+  {
+   "id": "test_M1_dndcg",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0687,
+   "actual": -0.0687,
+   "ok": true
+  },
+  {
+   "id": "test_M1_dndcg_ci",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    -0.094,
+    -0.0441
+   ],
+   "actual": [
+    -0.094,
+    -0.0441
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_M1_drecall",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0881,
+   "actual": -0.0881,
+   "ok": true
+  },
+  {
+   "id": "test_M1_harmed",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 71,
+   "actual": 71,
+   "ok": true
+  },
+  {
+   "id": "test_M1_unchanged",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 211,
+   "actual": 211,
+   "ok": true
+  },
+  {
+   "id": "test_M1_improved",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 18,
+   "actual": 18,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f1_dndcg",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0674,
+   "actual": -0.0674,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f1_ci",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    -0.098,
+    -0.0391
+   ],
+   "actual": [
+    -0.098,
+    -0.0391
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_R128_f1_harmed",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 66,
+   "actual": 66,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f1_improved",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 24,
+   "actual": 24,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f0.1",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0069,
+   "actual": -0.0069,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f0.1_ci",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    -0.0161,
+    0.0011
+   ],
+   "actual": [
+    -0.0161,
+    0.0011
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_R128_f0.25",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0188,
+   "actual": -0.0188,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f0.5",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0359,
+   "actual": -0.0359,
+   "ok": true
+  },
+  {
+   "id": "test_C1_dndcg",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.0,
+   "actual": 0.0,
+   "ok": true
+  },
+  {
+   "id": "test_checks_C1_top10",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": true,
+   "actual": true,
+   "ok": true
+  },
+  {
+   "id": "test_S1_healthy_cond",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.042,
+   "actual": 0.042,
+   "ok": true
+  },
+  {
+   "id": "test_S1_healthy_uncond",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.0585,
+   "actual": 0.0585,
+   "ok": true
+  },
+  {
+   "id": "test_S1_healthy_uncond_p10p90",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    0.03,
+    0.105
+   ],
+   "actual": [
+    0.03,
+    0.105
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_S2_healthy_uncond",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.0543,
+   "actual": 0.0543,
+   "ok": true
+  },
+  {
+   "id": "test_S2_healthy_uncond_p10p90",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    0.027,
+    0.107
+   ],
+   "actual": [
+    0.027,
+    0.107
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_S1_disjoint",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0,
+   "actual": 0,
+   "ok": true
+  },
+  {
+   "id": "test_S1_M1_.25_shift",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -2.6166,
+   "actual": -2.6166,
+   "ok": true
+  },
+  {
+   "id": "test_S1_M1_.25_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.702,
+   "actual": 0.702,
+   "ok": true
+  },
+  {
+   "id": "test_S1_M1_.25_abs",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.937,
+   "actual": 0.937,
+   "ok": true
+  },
+  {
+   "id": "test_S1_M1_.25_signed",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.9796,
+   "actual": 0.9796,
+   "ok": true
+  },
+  {
+   "id": "test_S2_M1_.25_shift",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.8557,
+   "actual": -0.8557,
+   "ok": true
+  },
+  {
+   "id": "test_S2_M1_.25_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.057,
+   "actual": 0.057,
+   "ok": true
+  },
+  {
+   "id": "test_S2_M1_.25_abs",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.5596,
+   "actual": 0.5596,
+   "ok": true
+  },
+  {
+   "id": "test_S2_M1_.25_signed",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.7462,
+   "actual": 0.7462,
+   "ok": true
+  },
+  {
+   "id": "test_S2_M1_.5_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.299,
+   "actual": 0.299,
+   "ok": true
+  },
+  {
+   "id": "test_S1_C1_.05_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 1.0,
+   "actual": 1.0,
+   "ok": true
+  },
+  {
+   "id": "test_S1_C1_.05_auroc",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 1.0,
+   "actual": 1.0,
+   "ok": true
+  },
+  {
+   "id": "test_S2_C1_.05_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.035,
+   "actual": 0.035,
+   "ok": true
+  },
+  {
+   "id": "test_S1_R128_f1_shift",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.7576,
+   "actual": -0.7576,
+   "ok": true
+  },
+  {
+   "id": "test_S1_R128_f1_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.073,
+   "actual": 0.073,
+   "ok": true
+  },
+  {
+   "id": "test_S1_R128_f1_signed",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.7166,
+   "actual": 0.7166,
+   "ok": true
+  },
+  {
+   "id": "test_S1_R128_f1_abs",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.5573,
+   "actual": 0.5573,
+   "ok": true
+  },
+  {
+   "id": "test_S2_R128_f1_shift",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.1531,
+   "actual": 0.1531,
+   "ok": true
+  },
+  {
+   "id": "test_S2_R128_f1_signed",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.4593,
+   "actual": 0.4593,
+   "ok": true
+  },
+  {
+   "id": "test_optB_S1_uncond",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.0852,
+   "actual": 0.0852,
+   "ok": true
+  },
+  {
+   "id": "test_optB_S2_uncond",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.0679,
+   "actual": 0.0679,
+   "ok": true
+  },
+  {
+   "id": "test_detector_us",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 8.73,
+   "actual": 8.73,
+   "ok": true
+  },
+  {
+   "id": "test_encode_ms",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 26.3,
+   "actual": 26.3,
+   "ok": true
+  },
+  {
+   "id": "test_search_ms",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 1.808,
+   "actual": 1.808,
+   "ok": true
+  },
+  {
+   "id": "test_S1_R128_f1_signed_ci",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    0.6433,
+    0.7792
+   ],
+   "actual": [
+    0.6433,
+    0.7792
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_S1_M1_.25_signed_ci",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    0.9675,
+    0.9907
+   ],
+   "actual": [
+    0.9675,
+    0.9907
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_S2_M1_.25_signed_ci",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    0.7264,
+    0.7929
+   ],
+   "actual": [
+    0.7264,
+    0.7929
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_r3_n",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 232,
+   "actual": 232,
+   "ok": true
+  },
+  {
+   "id": "test_secondary_n",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 104,
+   "actual": 104,
+   "ok": true
+  },
+  {
+   "id": "test_M1_noinfo",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0707,
+   "actual": -0.0707,
+   "ok": true
+  },
+  {
+   "id": "test_M1_evidence",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0687,
+   "actual": -0.0687,
+   "ok": true
+  },
+  {
+   "id": "test_M1_nosibling",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0802,
+   "actual": -0.0802,
+   "ok": true
+  },
+  {
+   "id": "test_R128_f1_nosibling",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.042,
+   "actual": -0.042,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_evidence",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0882,
+   "actual": -0.0882,
+   "ok": true
+  },
+  {
+   "id": "dev_M1_noinfo",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": -0.0634,
+   "actual": -0.0634,
+   "ok": true
+  },
+  {
+   "id": "dev_max_abs_rho_M1_p_le_.5",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 0.1763,
+   "actual": 0.1763,
+   "ok": true
+  },
+  {
+   "id": "test_max_abs_rho_M1_p_le_.5",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.1312,
+   "actual": 0.1312,
+   "ok": true
+  },
+  {
+   "id": "test_max_abs_rho_R128_f1",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.051,
+   "actual": 0.051,
+   "ok": true
+  },
+  {
+   "id": "exp0_queries",
+   "artifact": "experiments/exp0_dataset_validation/validation_report.json",
+   "quoted": 1109,
+   "actual": 1109,
+   "ok": true
+  },
+  {
+   "id": "exp0_train_q_j",
+   "artifact": "experiments/exp0_dataset_validation/validation_report.json",
+   "quoted": [
+    809,
+    919
+   ],
+   "actual": [
+    809,
+    919
+   ],
+   "ok": true
+  },
+  {
+   "id": "exp0_test_q_j",
+   "artifact": "experiments/exp0_dataset_validation/validation_report.json",
+   "quoted": [
+    300,
+    339
+   ],
+   "actual": [
+    300,
+    339
+   ],
+   "ok": true
+  },
+  {
+   "id": "exp0_test_single_rel_share",
+   "artifact": "experiments/exp0_dataset_validation/validation_report.json",
+   "quoted": 0.92,
+   "actual": 0.92,
+   "ok": true
+  },
+  {
+   "id": "test_S1_max_abs_rho_M1",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.07,
+   "actual": 0.07,
+   "ok": true
+  },
+  {
+   "id": "test_M1_.05_window_damage",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.0032,
+   "actual": -0.0032,
+   "ok": true
+  },
+  {
+   "id": "test_S1_pooled_rho",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -0.7231,
+   "actual": -0.7231,
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f0.5_ci",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": [
+    -0.0503,
+    -0.0125
+   ],
+   "actual": [
+    -0.0503,
+    -0.0125
+   ],
+   "ok": true
+  },
+  {
+   "id": "test_S2_R128_f1_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.076,
+   "actual": 0.076,
+   "ok": true
+  },
+  {
+   "id": "test_S2_R128_f1_abs",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.5335,
+   "actual": 0.5335,
+   "ok": true
+  },
+  {
+   "id": "test_S1_M1_.5_alarm",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 1.0,
+   "actual": 1.0,
+   "ok": true
+  },
+  {
+   "id": "test_R128_between_sd",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": [
+    0.0081,
+    0.0066,
+    0.0119
+   ],
+   "actual": [
+    0.0081,
+    0.0066,
+    0.0119
+   ],
+   "ok": true
+  },
+  {
+   "id": "dev_R128_f0.1_fixed_excl0",
+   "artifact": "experiments/final_evaluation/dev_dryrun5_amend1_final/results.json",
+   "quoted": 1,
+   "actual": 1,
+   "ok": true
+  },
+  {
+   "id": "test_S2_C1_benign_auroc",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 0.5,
+   "actual": 0.5,
+   "ok": true
+  },
+  {
+   "id": "test_S2_disjoint",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": 1,
+   "actual": 1,
+   "ok": true
+  },
+  {
+   "id": "test_S1_C1_.05_shift",
+   "artifact": "experiments/final_evaluation/test_final/results.json",
+   "quoted": -5.697,
+   "actual": -5.697,
+   "ok": true
+  },
+  {
+   "id": "exp0_corpus",
+   "artifact": "experiments/exp0_dataset_validation/validation_report.json",
+   "quoted": 5183,
+   "actual": 5183,
+   "ok": true
+  },
+  {
+   "id": "exp0_noinfo_pairs",
+   "artifact": "experiments/exp0_dataset_validation/label_overlap_audit.json",
+   "quoted": 485,
+   "actual": 485,
+   "ok": true
+  },
+  {
+   "id": "exp0_test_with_sibling",
+   "artifact": "experiments/exp0_dataset_validation/label_overlap_audit.json",
+   "quoted": 196,
+   "actual": 196,
+   "ok": true
+  },
+  {
+   "id": "exp1_trunc_corpus",
+   "artifact": "experiments/exp1_healthy_baseline/truncation_report.json",
+   "quoted": 0.088,
+   "actual": 0.088,
+   "ok": true
+  },
+  {
+   "id": "exp1_trunc_rel",
+   "artifact": "experiments/exp1_healthy_baseline/truncation_report.json",
+   "quoted": 0.175,
+   "actual": 0.175,
+   "ok": true
+  },
+  {
+   "id": "exp3_design_effect_S1",
+   "artifact": "experiments/exp3_monitoring_design/rule_assumption_check_dev.json",
+   "quoted": 1.503,
+   "actual": 1.503,
+   "ok": true
+  },
+  {
+   "id": "exp3_design_effect_S2",
+   "artifact": "experiments/exp3_monitoring_design/rule_assumption_check_dev.json",
+   "quoted": 1.686,
+   "actual": 1.686,
+   "ok": true
+  },
+  {
+   "id": "exp3_cal_disjoint_windows",
+   "artifact": "experiments/exp3_monitoring_design/calibration_check/results.json",
+   "quoted": 6,
+   "actual": 6,
+   "ok": true
+  },
+  {
+   "id": "exp4_changed_f1",
+   "artifact": "experiments/exp4_second_scenario/frozen/preparation_report.json",
+   "quoted": 0.9788,
+   "actual": 0.9788,
+   "ok": true
+  },
+  {
+   "id": "exp4_construct_128_s",
+   "artifact": "experiments/exp4_second_scenario/frozen/preparation_report.json",
+   "quoted": 47.6,
+   "actual": 47.6,
+   "ok": true
+  },
+  {
+   "id": "exp1_corpus_encode_s",
+   "artifact": "experiments/exp1_healthy_baseline/run1/manifest.json",
+   "quoted": 181.5,
+   "actual": 181.506,
+   "ok": true
+  }
+ ]
+}

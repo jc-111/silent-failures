@@ -1,0 +1,14 @@
+{
+  "experiment": "exp2_pooling_mismatch_pilot",
+  "baseline_config": "configs/exp1_baseline.json",
+  "frozen_baseline_dir": "experiments/exp1_healthy_baseline/run1",
+  "secondary_subset_file": "data/splits/eval_only/dev_baseline_ndcg10_gt0.json",
+  "secondary_subset_sha256": "3dec215ff2b7e74a887665e12d34ccb7543262b5c5512bc9c8740801fae54898",
+  "conditions": {
+    "C0_healthy_repeat": "re-encode dev queries with approved CLS pooling; frozen corpus",
+    "M1_mean_pooling": "dev queries encoded with attention-masked mean pooling, same checkpoint; frozen corpus",
+    "C1_query_l2_normalised": "frozen healthy dev query embeddings divided by their L2 norm; frozen corpus"
+  },
+  "unchanged_tolerance": 1e-12,
+  "bootstrap": {"resamples": 10000, "seed": 0}
+}

@@ -1,0 +1,54 @@
+{
+  "experiment": "exp1_healthy_baseline",
+  "data": {
+    "data_dir": "data/scifact",
+    "excluded_train_queries": [
+      "871",
+      "1291"
+    ],
+    "split_file": "data/splits/scifact_optA_dev40_seed0.json",
+    "split_sha256": "86c69236df339603c347168f8b5766fa79c01b8bdd0df22d78b87cada6b5d106",
+    "evaluate_split": "dev"
+  },
+  "model": {
+    "name": "sentence-transformers/msmarco-distilbert-base-tas-b",
+    "revision": "b12d9352e776979147078a8975a4885042984fd1",
+    "sha256": {
+      "model.safetensors": "2c01ce345cedea6d10c7fb148658a2bf51aa580b79655106fbc377417b421efa",
+      "tokenizer.json": "5fd1c882abbd30517dced455a2c9768945ec726b96727927e4959348d9de550b",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "config.json": "d410f2b99ddbbaf510b794df3720ce1bfd39f2a8fd0253870b4d14b2e7085924"
+    },
+    "pooling": "cls",
+    "max_seq_length": 512,
+    "normalize_embeddings": false,
+    "device": "cpu",
+    "dtype": "float32"
+  },
+  "documents": {
+    "representation": "title + ' ' + text"
+  },
+  "queries": {
+    "representation": "text (metadata dropped)"
+  },
+  "retrieval": {
+    "similarity": "dot",
+    "search": "exact",
+    "top_k": 100,
+    "tie_break": "score descending, then doc id descending (trec_eval convention)"
+  },
+  "metrics": {
+    "primary": "nDCG@10",
+    "supporting": "Recall@10",
+    "relevance": "BEIR qrels, binary"
+  },
+  "encoding": {
+    "batch_size": 32,
+    "torch_threads": null
+  },
+  "evaluation": {
+    "k": 10,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 0
+  }
+}

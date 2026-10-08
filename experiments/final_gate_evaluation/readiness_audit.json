@@ -1,0 +1,116 @@
+{
+ "n_states": 79,
+ "states_by_family": {
+  "NOOP": 1,
+  "C1": 1,
+  "ANN": 1,
+  "M1": 5,
+  "R128": 31,
+  "IDM": 40
+ },
+ "harmful_by_family": {
+  "M1": 1,
+  "R128": 1,
+  "IDM": 21
+ },
+ "harmful_by_cell": {
+  "M1_p1.0": 1,
+  "R128_f1.0": 1,
+  "IDM_f0.05": 1,
+  "IDM_f0.1": 10,
+  "IDM_f0.25": 10
+ },
+ "harmful_states": [
+  "M1_p1.0",
+  "R128_f1.0",
+  "IDM_f0.05_s2",
+  "IDM_f0.1_s0",
+  "IDM_f0.1_s1",
+  "IDM_f0.1_s2",
+  "IDM_f0.1_s3",
+  "IDM_f0.1_s4",
+  "IDM_f0.1_s5",
+  "IDM_f0.1_s6",
+  "IDM_f0.1_s7",
+  "IDM_f0.1_s8",
+  "IDM_f0.1_s9",
+  "IDM_f0.25_s0",
+  "IDM_f0.25_s1",
+  "IDM_f0.25_s2",
+  "IDM_f0.25_s3",
+  "IDM_f0.25_s4",
+  "IDM_f0.25_s5",
+  "IDM_f0.25_s6",
+  "IDM_f0.25_s7",
+  "IDM_f0.25_s8",
+  "IDM_f0.25_s9"
+ ],
+ "near_threshold_harmful": {
+  "R128_f1.0": -0.0221,
+  "IDM_f0.05_s2": -0.0206
+ },
+ "dependence": {
+  "shared_across_all_states": [
+   "same 1,250 development truth queries",
+   "same canary samples",
+   "same healthy index and encoder"
+  ],
+  "nesting": {
+   "R128": {
+    "affected_docs_nested_across_severities_within_seed": true,
+    "mean_overlap_between_seeds_at_lowest_f": 0.1025
+   },
+   "IDM": {
+    "affected_docs_nested_across_severities_within_seed": true,
+    "mean_overlap_between_seeds_at_lowest_f": 0.0214
+   },
+   "M1": {
+    "routing_nested_across_p": true,
+    "routing_realisations": 1
+   }
+  },
+  "independent_fault_realisations": {
+   "R128": "10 seeds (each seed's f = .10/.25/.50 states are nested) + 1 deterministic full re-index",
+   "IDM": "10 seeds (each seed's 4 severities are nested prefixes of one permutation)",
+   "M1": "1 mechanism, 1 routing realisation (5 nested prevalences)",
+   "NOOP/C1/ANN": "1 deterministic state each",
+   "total": "about 25 independent realisations behind 79 states"
+  },
+  "harmful_independent_units": {
+   "M1": [
+    "single"
+   ],
+   "R128": [
+    "single"
+   ],
+   "IDM": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  },
+  "n_harmful_independent_units": 12
+ },
+ "primary_canary_set": {
+  "rule": "default_rng(90000 + 100*160 + 10).choice(1250 calibration queries, 160, replace=False); index 10 = next draw after the 10 development samples; selected by rule, never evaluated",
+  "overlap_with_dev_samples": [
+   22,
+   20,
+   20,
+   23,
+   24,
+   21,
+   26,
+   24,
+   20,
+   24
+  ]
+ }
+}

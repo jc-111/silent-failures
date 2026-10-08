@@ -1,0 +1,11 @@
+# Top-level pins (Python 3.12.10). Full resolved environment: requirements.lock
+torch==2.14.1
+sentence-transformers==6.1.0
+transformers==5.19.0
+tokenizers==0.23.2
+huggingface_hub==1.33.0
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+pytrec_eval-terrier==0.5.10
+pytest==9.1.1
