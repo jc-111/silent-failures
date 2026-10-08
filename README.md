@@ -36,6 +36,7 @@ The held-out evaluation used 648 FiQA test queries that the gate never saw and 1
 * Because its interval crosses −0.02, this update is one of the 35 ambiguous ones
 * The miss is still a real failure. The development queries showed the same drop (−0.022)
 * It was the only harmful update in the re-index family, so the gate's reliability for that family is not established
+* **Post-hoc analysis (exploratory):** the selected canary set was unusually optimistic. Eight of the ten alternative 160-query sets defined before the run would have blocked this update. In the selected set, gains on queries with zero baseline nDCG@10 offset losses elsewhere. This does not change the INCONCLUSIVE verdict. See [`experiments/r128_posthoc_analysis/R128_FAILURE_ANALYSIS.md`](experiments/r128_posthoc_analysis/R128_FAILURE_ANALYSIS.md)
 
 Full held-out report: [`experiments/final_gate_evaluation/FINAL_RESULTS.md`](experiments/final_gate_evaluation/FINAL_RESULTS.md)
 
@@ -213,6 +214,7 @@ experiments/final_evaluation/       Phase 1 frozen protocol and single test run
 experiments/exp5-exp8      Phase 2 FiQA audit, preparation, label-only harm stage, detection pilot
 experiments/exp9_regression_gate/   release gate development study
 experiments/final_gate_evaluation/  release gate frozen protocol and single test run
+experiments/r128_posthoc_analysis/  exploratory post-hoc analysis of the missed full re-index
 reports/                   Phase 1 technical report and figures
 ```
 
@@ -247,7 +249,7 @@ SciFact claims and annotations are from Wadden et al. (2020), [allenai/scifact](
 **FiQA-derived files**
 
 * The FiQA-2018 challenge (Maia et al. 2018) states that its question-answering data is for non-commercial use only. It does not state terms for redistributing derived artifacts, and the BEIR distribution states no licence
-* Tracked FiQA-derived files contain ids and numbers, not FiQA text: `data/splits/fiqa_phase2_*.json`, `data/splits/regression_gate_*.json`, `experiments/exp7_label_only_harm/per_query_dev.csv` (per-query relevant-document counts and nDCG@10 changes) and `experiments/exp8_detection_pilot/c1_near_tie_audit.json`
+* Tracked FiQA-derived files contain ids and numbers, not FiQA text: `data/splits/fiqa_phase2_*.json`, `data/splits/regression_gate_*.json`, `experiments/exp7_label_only_harm/per_query_dev.csv` (per-query relevant-document counts and nDCG@10 changes) , `experiments/exp8_detection_pilot/c1_near_tie_audit.json` and `experiments/r128_posthoc_analysis/analysis.json` (10 canary query ids with their nDCG@10 values, plus aggregate statistics)
 * They are shared as non-commercial research artifacts. Their redistribution status is not settled
 
 **Models**
