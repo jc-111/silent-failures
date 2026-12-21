@@ -71,6 +71,6 @@ Producing the runs (encoding and searching the canaries on both systems) is sepa
 * Canary choice matters. One of 10 robustness canary sets at 160 queries missed most known-family harm
 * Errors concentrate where the true change is near −0.02, and in faults whose effects cancel across queries
 * No account of query drift between labelling the canaries and the release
-* No production hardening: no run validation beyond format checks, no logging, no CI integration
+* No production hardening: no run validation beyond format checks and no logging. A GitHub Actions wrapper (`sfrd/ci_gate.py`, `docs/CI_QUALITY_GATE.md`) demonstrates CI integration on synthetic inputs only
 
 Tests: `tests/test_release_gate.py`.

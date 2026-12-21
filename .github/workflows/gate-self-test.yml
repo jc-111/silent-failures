@@ -1,0 +1,90 @@
+# Self-test of the retrieval quality gate (NOT a release gate).
+#
+# Checks that the gate behaves as expected on known inputs:
+#   * unit tests for the release gate and its CI wrapper
+#   * the safe demo update must PASS (exit 0)
+#   * the deliberately degraded demo update must BLOCK (exit 1)
+#
+# The degraded case is an intentional failure: this workflow succeeds when the gate blocks it, and fails if the
+# gate ever lets it through. It is kept apart from retrieval-quality-gate.yml so that a red quality gate always
+# means "this candidate was blocked", never "a test fixture was blocked on purpose".
+
+name: Gate self-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (release gate + CI wrapper)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Example runs match their generator
+        run: python scripts/make_ci_gate_examples.py --check
+      # Only the gate tests: the research tests need torch, the datasets and the model.
+      - run: python -m pytest -q tests/test_release_gate.py tests/test_ci_gate.py
+
+  expected-outcome:
+    name: "Expected outcome: ${{ matrix.case }} update -> ${{ matrix.expected }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: safe
+            expected: PASS
+            expected_exit: 0
+          - case: degraded  # intentional failure: the gate must block this
+            expected: BLOCK
+            expected_exit: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Run gate and compare with the expected decision
+        run: |
+          set +e
+          # GitHub integration off: the intentional BLOCK must not appear as an error annotation;
+          # the summary below states the expected outcome instead.
+          env -u GITHUB_STEP_SUMMARY -u GITHUB_OUTPUT GITHUB_ACTIONS=false python -m sfrd.ci_gate \
+            --current examples/ci_gate/current.trec \
+            --candidate examples/ci_gate/candidate_${{ matrix.case }}.trec \
+            --qrels examples/ci_gate/qrels.txt \
+            --canaries examples/ci_gate/canaries.txt \
+            --label "self-test: ${{ matrix.case }} (expected ${{ matrix.expected }})" \
+            --out-dir gate-report
+          code=$?
+          set -e
+          echo "gate exit code $code, expected ${{ matrix.expected_exit }}"
+          {
+            echo "### Self-test: ${{ matrix.case }} update, expected ${{ matrix.expected }}, gate exit $code"
+            echo
+            cat gate-report/gate_report.md
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$code" -eq "${{ matrix.expected_exit }}"
+      - name: Upload self-test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: self-test-report-${{ matrix.case }}
+          path: gate-report/
+          retention-days: 14

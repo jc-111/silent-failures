@@ -73,6 +73,16 @@ Retrieval release gate (prototype)
 
 The rest of the report shows the descriptive interval, the harmed and improved query counts and the most harmed canaries. Use `candidate_rescaled.trec` to see a PASS (exit code 0). Add `--json report.json` for machine-readable output.
 
+## CI quality gate
+
+The gate can run as a blocking GitHub Actions check before a retrieval update ships. `python -m sfrd.ci_gate` wraps the same CLI and rule, fails the job on BLOCK, and uploads a short report (decision, mean ΔnDCG@10, most harmed canaries, input hashes, known limitations) as an artifact.
+
+* `.github/workflows/retrieval-quality-gate.yml` is the blocking gate. It evaluates the run files a pull request names in `.github/retrieval-gate-inputs.json`, or the runs a calling workflow passes in as an artifact (`workflow_call`)
+* `.github/workflows/gate-self-test.yml` is a separate self-test. It checks that a safe synthetic update passes and a deliberately degraded one is blocked
+* No model, dataset or network access is needed in CI: only SciPy and pytest
+
+This is a demonstration of CI integration, not a production-validated gate. The rule's held-out verdict remains INCONCLUSIVE. Integration guide and limitations: [`docs/CI_QUALITY_GATE.md`](docs/CI_QUALITY_GATE.md)
+
 ## How it works
 
 **The gate**
@@ -154,7 +164,18 @@ Tested on macOS arm64 with Python 3.12.10, CPU only. Bitwise determinism was che
 .venv/bin/python -m pytest -q
 ```
 
-Tests that need the datasets or the model are skipped when those are missing. Without either, 81 tests pass and 12 are skipped.
+Tests that need the datasets or the model are skipped when those are missing.
+
+Verified results, with neither the datasets nor the model present:
+
+* Gate tests only (`tests/test_release_gate.py` and `tests/test_ci_gate.py`, which need only SciPy and pytest): 56 passed, 1 skipped (Windows 11, Python 3.13.15)
+* All other tests on the same machine, without `pytrec_eval` installed (`pytest -q --ignore=tests/test_metrics.py`): 104 passed, 9 skipped, 1 failed. The failure is the line-ending issue below
+* The earlier full-suite result (81 passed, 12 skipped, macOS, Python 3.12.10) was recorded before the CI gate tests were added. It has not been re-run since
+
+Known test-environment issues:
+
+* `tests/test_metrics.py` imports `pytrec_eval` (package `pytrec_eval-terrier`, pinned in `requirements.lock`). Without it, pytest stops at collection. Install the lock file, or pass `--ignore=tests/test_metrics.py`
+* On Windows with `core.autocrlf=true`, Git converts tracked files to CRLF line endings on checkout. That changes the bytes of hashed frozen files, so `tests/test_fiqa_partitions.py::test_manifest_hash_frozen` fails although the repository content is unchanged. Clone with `git clone -c core.autocrlf=false` to keep the original bytes
 
 **Model** (pinned TAS-B revision, about 253 MB)
 
@@ -207,12 +228,15 @@ Usage notes and the example table: [`examples/release_gate/README.md`](examples/
 **Repository layout**
 
 ```
-sfrd/                      library code, including the release gate CLI (release_gate.py)
+sfrd/                      library code, including the release gate CLI (release_gate.py) and its CI wrapper (ci_gate.py)
 scripts/                   one script per experiment step, audits and figure generation
 tests/                     unit tests
 configs/                   frozen configurations with pinned hashes
 data/splits/               frozen partitions and canary sets (query ids only)
 examples/release_gate/     CLI usage notes and the synthetic example
+examples/ci_gate/          synthetic safe and degraded updates for the CI workflows
+.github/workflows/         blocking quality gate and gate self-test
+docs/                      CI integration guide
 experiments/exp0-exp4      Phase 1 (SciFact) pilots
 experiments/final_evaluation/       Phase 1 frozen protocol and single test run
 experiments/exp5-exp8      Phase 2 FiQA audit, preparation, label-only harm stage, detection pilot

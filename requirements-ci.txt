@@ -1,0 +1,4 @@
+# Minimal pins for the release gate CLI and its tests in CI (same versions as requirements.lock).
+# The gate needs no model, dataset, GPU or network access.
+scipy==1.18.1
+pytest==9.1.1
