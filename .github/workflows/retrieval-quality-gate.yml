@@ -1,0 +1,126 @@
+# Blocking retrieval quality gate.
+#
+# Compares a candidate retrieval run against the current one on labeled canary queries with the frozen
+# release-gate rule (block iff mean paired delta nDCG@10 <= -0.02). The job FAILS when the gate returns BLOCK
+# (exit 1) or the inputs are invalid (exit 2), so it can be made a required status check.
+#
+# Where the retrieval artifacts come from:
+#   * pull_request:      the files named in .github/retrieval-gate-inputs.json at the PR's head. A PR that changes
+#                        retrieval commits its current/candidate runs (or points the file at them). In this
+#                        repository the file points at the synthetic demo runs in examples/ci_gate/.
+#   * workflow_call:     a calling workflow passes paths, and optionally the name of an artifact (uploaded earlier
+#                        in the same run) that holds the run files. Paths override the inputs file.
+#   * workflow_dispatch: paths typed in by hand (available once this file is on the default branch).
+#
+# Intentional-failure demonstrations live in gate-self-test.yml, not here.
+# Prototype: the rule's held-out evaluation was INCONCLUSIVE and the gate is not production-validated.
+# See docs/CI_QUALITY_GATE.md.
+
+name: Retrieval quality gate
+
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      runs_artifact:
+        description: "Optional artifact from the calling run to download into gate-inputs/ before evaluating"
+        type: string
+        default: ""
+      current_run:
+        description: "Path to the current system's TREC run (e.g. gate-inputs/current.trec)"
+        type: string
+        default: ""
+      candidate_run:
+        description: "Path to the candidate system's TREC run"
+        type: string
+        default: ""
+      qrels:
+        description: "Path to the canary qrels (TREC or BEIR TSV)"
+        type: string
+        default: ""
+      canaries:
+        description: "Optional path to the canary id list"
+        type: string
+        default: ""
+      label:
+        description: "Name of the candidate shown in the report"
+        type: string
+        default: ""
+    outputs:
+      decision:
+        description: "PASS or BLOCK"
+        value: ${{ jobs.quality-gate.outputs.decision }}
+  workflow_dispatch:
+    inputs:
+      current_run:
+        description: "Path to the current run (blank: use .github/retrieval-gate-inputs.json)"
+        default: ""
+      candidate_run:
+        description: "Path to the candidate run (blank: use .github/retrieval-gate-inputs.json)"
+        default: ""
+      qrels:
+        description: "Path to the canary qrels (blank: use the inputs file)"
+        default: ""
+      canaries:
+        description: "Path to the canary id list (blank: use the inputs file)"
+        default: ""
+      label:
+        description: "Name of the candidate shown in the report"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Retrieval quality gate (blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      decision: ${{ steps.gate.outputs.decision }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download retrieval runs from the calling workflow
+        if: ${{ inputs.runs_artifact != '' && inputs.runs_artifact != null }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.runs_artifact }}
+          path: gate-inputs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install gate dependencies
+        run: pip install -r requirements-ci.txt
+
+      - name: Run release gate
+        id: gate
+        # inputs go through env, never interpolated into the script
+        env:
+          IN_CURRENT: ${{ inputs.current_run }}
+          IN_CANDIDATE: ${{ inputs.candidate_run }}
+          IN_QRELS: ${{ inputs.qrels }}
+          IN_CANARIES: ${{ inputs.canaries }}
+          IN_LABEL: ${{ inputs.label }}
+        run: |
+          args=(--out-dir gate-report)
+          [ -f .github/retrieval-gate-inputs.json ] && args+=(--inputs .github/retrieval-gate-inputs.json)
+          [ -n "$IN_CURRENT" ] && args+=(--current "$IN_CURRENT")
+          [ -n "$IN_CANDIDATE" ] && args+=(--candidate "$IN_CANDIDATE")
+          [ -n "$IN_QRELS" ] && args+=(--qrels "$IN_QRELS")
+          [ -n "$IN_CANARIES" ] && args+=(--canaries "$IN_CANARIES")
+          [ -n "$IN_LABEL" ] && args+=(--label "$IN_LABEL")
+          python -m sfrd.ci_gate "${args[@]}"
+
+      - name: Upload gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-gate-report
+          path: gate-report/
+          if-no-files-found: warn
+          retention-days: 30

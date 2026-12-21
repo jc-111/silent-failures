@@ -1,0 +1,58 @@
+# Example: calling the retrieval quality gate from a deployment workflow.
+#
+# A real pipeline would build the candidate index and run both retrievers on the canary queries in the
+# "produce-runs" job. Here that job just packages the synthetic demo runs, so the example stays offline and fast.
+# The gate then downloads the artifact and evaluates it; a BLOCK fails the gate job and stops "deploy".
+
+name: Retrieval gate example caller
+
+on:
+  pull_request:
+    paths:
+      - "sfrd/**"
+      - "examples/ci_gate/**"
+      - ".github/workflows/retrieval-quality-gate.yml"
+      - ".github/workflows/retrieval-gate-example-caller.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  produce-runs:
+    name: Produce current and candidate runs (demo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Replace with: build the candidate index, run current and candidate retrievers on the canaries.
+      - name: Package runs
+        run: |
+          mkdir runs
+          cp examples/ci_gate/current.trec runs/current.trec
+          cp examples/ci_gate/candidate_safe.trec runs/candidate.trec
+          cp examples/ci_gate/qrels.txt examples/ci_gate/canaries.txt runs/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-runs
+          path: runs/
+          retention-days: 7
+
+  gate:
+    needs: produce-runs
+    uses: ./.github/workflows/retrieval-quality-gate.yml
+    with:
+      runs_artifact: retrieval-runs
+      current_run: gate-inputs/current.trec
+      candidate_run: gate-inputs/candidate.trec
+      qrels: gate-inputs/qrels.txt
+      canaries: gate-inputs/canaries.txt
+      label: "example caller: candidate from artifact"
+
+  deploy:
+    name: Deploy (placeholder, runs only on PASS)
+    needs: gate
+    if: ${{ needs.gate.outputs.decision == 'PASS' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Gate passed; a real pipeline would roll out the candidate index here."

@@ -1,0 +1,7 @@
+{
+ "current_run": "examples/ci_gate/current.trec",
+ "candidate_run": "examples/ci_gate/candidate_safe.trec",
+ "qrels": "examples/ci_gate/qrels.txt",
+ "canaries": "examples/ci_gate/canaries.txt",
+ "label": "demo: candidate_safe"
+}
